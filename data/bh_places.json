@@ -1,0 +1,2146 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-06-20T18:36:11Z",
+    "timestamp_areas_base": "2026-06-20T06:11:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 38903284,
+  "lat": 26.2235041,
+  "lon": 50.5822436,
+  "tags": {
+    "admin_level": "2",
+    "capital": "yes",
+    "is_capital": "country",
+    "name": "المنامة",
+    "name:ace": "Al-Manamah",
+    "name:af": "Manama",
+    "name:als": "Manama",
+    "name:am": "ማናማ",
+    "name:an": "Manama",
+    "name:ang": "Manama",
+    "name:ar": "المنامة",
+    "name:arz": "المنامه",
+    "name:ast": "Manama",
+    "name:az": "Manama",
+    "name:azb": "منامه",
+    "name:ba": "Манама",
+    "name:bcl": "Manama",
+    "name:be": "Манама",
+    "name:be-tarask": "Манама",
+    "name:bg": "Манама",
+    "name:bn": "মানামা",
+    "name:bo": "མ་ན་མ།",
+    "name:br": "Manama",
+    "name:bs": "Manama",
+    "name:ca": "Al-Manama",
+    "name:cdo": "Manama",
+    "name:ce": "Манама",
+    "name:ceb": "Manama",
+    "name:ckb": "مەنامە",
+    "name:cs": "Manáma",
+    "name:cy": "Manama",
+    "name:da": "Manama",
+    "name:de": "Manama",
+    "name:diq": "Mename",
+    "name:el": "Μανάμα",
+    "name:en": "Manama",
+    "name:eo": "Manamo",
+    "name:es": "Manama",
+    "name:et": "Manama",
+    "name:eu": "Manama",
+    "name:fa": "منامه",
+    "name:fi": "Manama",
+    "name:fr": "Manama",
+    "name:frp": "Manama",
+    "name:fy": "Manama",
+    "name:ga": "Manama",
+    "name:gd": "Manama",
+    "name:gl": "Manama",
+    "name:ha": "Manama",
+    "name:hak": "Manama",
+    "name:he": "מנאמה",
+    "name:hi": "मनामा",
+    "name:hif": "Manama",
+    "name:hr": "Manama",
+    "name:hsb": "Manama",
+    "name:ht": "Manama",
+    "name:hu": "Manáma",
+    "name:hy": "Մանամա",
+    "name:ia": "Manama",
+    "name:id": "Al-Manamah",
+    "name:ie": "Manama",
+    "name:ilo": "Manama",
+    "name:io": "Al Manamah",
+    "name:is": "Manama",
+    "name:it": "Manama",
+    "name:ja": "マナーマ",
+    "name:ka": "მანამა",
+    "name:kaa": "Manama",
+    "name:kab": "Manama",
+    "name:ki": "Manama",
+    "name:kk": "Манама",
+    "name:kn": "ಮನಾಮ",
+    "name:ko": "마나마",
+    "name:ku": "Mename",
+    "name:ky": "Манама",
+    "name:la": "Manama",
+    "name:lb": "Manama",
+    "name:lij": "Manama",
+    "name:lmo": "Manama",
+    "name:lt": "Menama",
+    "name:lv": "Manāma",
+    "name:mai": "मनामा",
+    "name:mg": "Manama",
+    "name:mk": "Манама",
+    "name:ml": "മനാമ",
+    "name:mn": "Манама",
+    "name:mr": "मनामा",
+    "name:ms": "Manama",
+    "name:mt": "Manama",
+    "name:my": "မာနာမာမြို့",
+    "name:myv": "Манама",
+    "name:na": "Manama",
+    "name:nah": "Manāmah",
+    "name:nb": "Manama",
+    "name:ne": "मनामा",
+    "name:nl": "Manama",
+    "name:nn": "Manama",
+    "name:no": "Manama",
+    "name:oc": "Manama",
+    "name:os": "Манамæ",
+    "name:pa": "ਮਨਾਮਾ",
+    "name:pap": "Manama",
+    "name:pih": "Manaama",
+    "name:pl": "Manama",
+    "name:pms": "Manama",
+    "name:pnb": "مانامہ",
+    "name:ps": "منامه",
+    "name:pt": "Manama",
+    "name:rm": "Manama",
+    "name:ro": "Manama",
+    "name:ru": "Манама",
+    "name:rw": "Manama",
+    "name:sat": "ᱢᱟᱱᱟᱢᱟ",
+    "name:sc": "Manama",
+    "name:scn": "Manama",
+    "name:sco": "Manama",
+    "name:sd": "منامه",
+    "name:sh": "Manama",
+    "name:sk": "Manáma",
+    "name:sl": "Manama",
+    "name:sn": "Manama",
+    "name:sq": "Manama",
+    "name:sr": "Манама",
+    "name:su": "Al-Manamah",
+    "name:sv": "Manama",
+    "name:sw": "Manama",
+    "name:ta": "மனாமா",
+    "name:tg": "Манама",
+    "name:th": "มานามา",
+    "name:tl": "Manama",
+    "name:tr": "Menâme",
+    "name:udm": "Манама",
+    "name:uk": "Манама",
+    "name:ur": "منامہ",
+    "name:uz": "Manama",
+    "name:vep": "Manam",
+    "name:vi": "Manama",
+    "name:vo": "Mänamä",
+    "name:war": "Manama",
+    "name:wuu": "麦纳麦",
+    "name:xmf": "მანამა",
+    "name:yo": "Manama",
+    "name:yue": "麥納瑪",
+    "name:zh": "麥納麥",
+    "place": "city",
+    "population": "157474",
+    "source:population": "French Wikipedia",
+    "wikidata": "Q3882",
+    "wikipedia": "ar:المنامة"
+  }
+},
+{
+  "type": "node",
+  "id": 314719555,
+  "lat": 26.2394351,
+  "lon": 50.5724252,
+  "tags": {
+    "name": "مرفأ البحرين المالي",
+    "name:ar": "مرفأ البحرين المالي",
+    "name:en": "Bahrain Financial Harbor",
+    "name:fa": "بندر مالی بحرین",
+    "name:ml": "ബഹ്‌റൈൻ ഫിനാൻഷ്യൽ ഹാർബർ",
+    "place": "neighbourhood",
+    "wikidata": "Q515336",
+    "wikipedia": "ar:مرفأ البحرين المالي"
+  }
+},
+{
+  "type": "node",
+  "id": 314911407,
+  "lat": 26.2018153,
+  "lon": 50.6080741,
+  "tags": {
+    "name": "ميناء سلمان",
+    "name:ar": "ميناء سلمان",
+    "name:en": "Mina Salman",
+    "name:fa": "بندر سلمان",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 314911413,
+  "lat": 26.2146274,
+  "lon": 50.6041274,
+  "tags": {
+    "name": "الجفير",
+    "name:ar": "الجفير",
+    "name:en": "Al-Juffair",
+    "name:fa": "جفير",
+    "name:ml": "ജുഫൈർ",
+    "place": "suburb",
+    "wikidata": "Q6304734",
+    "wikipedia": "ar:الجفير"
+  }
+},
+{
+  "type": "node",
+  "id": 315856317,
+  "lat": 26.2441939,
+  "lon": 50.5885595,
+  "tags": {
+    "name": "المنطقة الدبلوماسية",
+    "name:ar": "المنطقة الدبلوماسية",
+    "name:en": "Diplomatic Area",
+    "name:fa": "حوزه دیپلماتیک",
+    "name:ml": "നയതന്ത്ര മേഖല",
+    "place": "suburb",
+    "wikidata": "Q5279908",
+    "wikipedia": "ar:المنطقة الدبلوماسية (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 315862374,
+  "lat": 26.0484553,
+  "lon": 50.4869845,
+  "tags": {
+    "fixme": "name, name:ar mismatch.",
+    "int_name": "Zallaq",
+    "name": "الزلاق",
+    "name:ar": "الزلاق",
+    "name:cs": "Zallak",
+    "name:en": "Zallaq",
+    "name:fa": "زلاق",
+    "name:ko": "알잘라크",
+    "name:ml": "സല്ലഖ്",
+    "place": "town",
+    "source": "Kaart Ground Survey 2017",
+    "wikidata": "Q4117781",
+    "wikipedia": "ar:الزلاق"
+  }
+},
+{
+  "type": "node",
+  "id": 370840285,
+  "lat": 26.1823812,
+  "lon": 50.5843011,
+  "tags": {
+    "alt_name:ar": "النبيه صالح",
+    "name": "Nabih Saleh",
+    "name:ar": "جزيرة النبيه صالح",
+    "name:en": "Nabih Saleh",
+    "place": "island",
+    "wikidata": "Q4119405",
+    "wikipedia": "جزيرة النبيه صالح"
+  }
+},
+{
+  "type": "node",
+  "id": 424297207,
+  "lat": 26.1551249,
+  "lon": 50.5344606,
+  "tags": {
+    "capital_city": "المنامة",
+    "country_code_fips": "BA",
+    "country_code_iso3166_1_alpha_2": "BH",
+    "int_name": "Bahrain",
+    "name": "البحرين",
+    "name:af": "Bahrein",
+    "name:ak": "Baren",
+    "name:am": "ባህሬን",
+    "name:ar": "البحرين",
+    "name:ast": "Baḥréin",
+    "name:az": "Bahreyn",
+    "name:be": "Бахрэйн",
+    "name:bg": "Бахрейн",
+    "name:bm": "Bareyini",
+    "name:bn": "বাহরাইন",
+    "name:bo": "བྷཱ་རེན།",
+    "name:br": "Bahrein",
+    "name:bs": "Bahrein",
+    "name:ca": "Bahrain",
+    "name:chr": "ᏆᎭᎴᎢᏂ",
+    "name:cs": "Bahrajn",
+    "name:cy": "Bahrain",
+    "name:da": "Bahrain",
+    "name:de": "Bahrain",
+    "name:dz": "བྷ་རེན",
+    "name:ee": "Bahrain nutome",
+    "name:el": "Μπαχρέιν",
+    "name:en": "Bahrain",
+    "name:eo": "Barejno",
+    "name:es": "Bahréin",
+    "name:et": "Bahrein",
+    "name:eu": "Bahrain",
+    "name:fa": "بحرين",
+    "name:ff": "Bahreyn",
+    "name:fi": "Bahrain",
+    "name:fo": "Bahrain",
+    "name:fr": "Bahreïn",
+    "name:fur": "Bahrain",
+    "name:fy": "De Barein",
+    "name:ga": "Bairéin",
+    "name:gd": "Bachrain",
+    "name:gl": "Bahrein",
+    "name:gu": "બેહરીન",
+    "name:gv": "Bahrain",
+    "name:ha": "Baharan",
+    "name:haw": "Baharaina",
+    "name:he": "בחריין",
+    "name:hi": "बाहरेन",
+    "name:hr": "Bahrein",
+    "name:hu": "Bahrein",
+    "name:hy": "Բահրեյն",
+    "name:ia": "Bahrain",
+    "name:id": "Bahrain",
+    "name:io": "Bahrain",
+    "name:is": "Barein",
+    "name:it": "Bahrain",
+    "name:ja": "バーレーン",
+    "name:jbo": "barain",
+    "name:ka": "ბაჰრეინი",
+    "name:kab": "Baḥrin",
+    "name:ki": "Bahareni",
+    "name:kk": "Бахрейн",
+    "name:kl": "Bahrain",
+    "name:km": "បារ៉ែន",
+    "name:kn": "ಬಹರೈನ್",
+    "name:ko": "바레인",
+    "name:ks": "بحریٖن",
+    "name:ksh": "Bachrain",
+    "name:ku": "Behreyn",
+    "name:ku-Arab": "بەهرەین",
+    "name:kw": "Baghreyn",
+    "name:la": "Baharina",
+    "name:lb": "Bahrain",
+    "name:lfn": "Barain",
+    "name:lg": "Baareeni",
+    "name:li": "Bahrein",
+    "name:ln": "Bahrɛnɛ",
+    "name:lo": "ບາເລນ",
+    "name:lt": "Bahreinas",
+    "name:lv": "Bahreina",
+    "name:mg": "Bahrain",
+    "name:mk": "Бахреин",
+    "name:ml": "ബഹ്റൈൻ",
+    "name:mn": "Бахрейн",
+    "name:mr": "बहारीन",
+    "name:ms": "Bahrain",
+    "name:mt": "Baħrajn",
+    "name:my": "ဘာရိန်း",
+    "name:nds": "Bahrain",
+    "name:ne": "बाह्रेन",
+    "name:nl": "Bahrein",
+    "name:nn": "Bahrain",
+    "name:no": "Bahrain",
+    "name:or": "ବାହାରିନ୍",
+    "name:pl": "Bahrajn",
+    "name:pt": "Bahrein",
+    "name:rm": "Bahrain",
+    "name:rn": "Bahareyini",
+    "name:ro": "Bahrein",
+    "name:ru": "Бахрейн",
+    "name:se": "Bahrain",
+    "name:sg": "Bahrâina",
+    "name:si": "බහරේන්",
+    "name:sk": "Bahrajn",
+    "name:sl": "Bahrajn",
+    "name:smn": "Bahrain",
+    "name:sms": "Bahrainn",
+    "name:sn": "Bahareni",
+    "name:so": "Baxreyn",
+    "name:sq": "Bahrein",
+    "name:sr": "Бахреин",
+    "name:sv": "Bahrain",
+    "name:sw": "Bahareni",
+    "name:ta": "பஹ்ரைன்",
+    "name:te": "బహరేన్",
+    "name:th": "ประเทศบาห์เรน",
+    "name:ti": "ባህሬን",
+    "name:tk": "Bahreýn",
+    "name:to": "Paleini",
+    "name:tok": "ma Palani",
+    "name:tr": "Bahreyn",
+    "name:tzl": "Bac'hrein",
+    "name:uk": "Бахрейн",
+    "name:ur": "بحرین",
+    "name:uz": "Baxreyn",
+    "name:vi": "Bahrain",
+    "name:vo": "Bahruäns",
+    "name:wal": "Bahaareene",
+    "name:yo": "Orílẹ́ède Báránì",
+    "name:zh": "巴林",
+    "name:zh-Hans": "巴林",
+    "name:zh-Hant": "巴林",
+    "name:zh-Latn-pinyin": "Bālín",
+    "name:zu": "i-Bahrain",
+    "official_name": "مملكة البحرين",
+    "official_name:ar": "مملكة البحرين",
+    "official_name:be": "Каралеўства Бахрэйн",
+    "official_name:br": "Rouantelezh Bahrein",
+    "official_name:el": "Βασίλειο του Μπαχρέιν",
+    "official_name:en": "Kingdom of Bahrain",
+    "official_name:eo": "Reĝlando de Barejno",
+    "official_name:et": "Bahreini Kuningriik",
+    "official_name:fa": "پادشاهی بحرین",
+    "official_name:id": "Kerajaan Bahrain",
+    "official_name:it": "Regno del Bahrain",
+    "official_name:lt": "Bahreino Karalystė",
+    "official_name:lv": "Bahreinas Karaliste",
+    "official_name:pl": "Królestwo Bahrajnu",
+    "official_name:pt": "Reino do Bahrein",
+    "official_name:ru": "Королевство Бахрейн",
+    "official_name:sv": "Konungariket Bahrain",
+    "official_name:ur": "مملکتِ بحرین",
+    "official_name:vi": "Vương quốc Bahrain",
+    "official_name:zh": "巴林王国 / 巴林王國",
+    "official_name:zh-Hans": "巴林王国",
+    "official_name:zh-Hant": "巴林王國",
+    "place": "country",
+    "population": "1234571",
+    "source:sqkm": "CIA World Factbook",
+    "sqkm": "760",
+    "wikidata": "Q398",
+    "wikipedia": "en:Bahrain"
+  }
+},
+{
+  "type": "node",
+  "id": 658736581,
+  "lat": 26.0012848,
+  "lon": 50.6176993,
+  "tags": {
+    "int_name": "Jaww",
+    "name": "جو",
+    "name:ar": "جو",
+    "name:en": "Jaww",
+    "name:fa": "جو",
+    "name:ml": "ജൗ",
+    "place": "town",
+    "wikipedia": "en:Jaww"
+  }
+},
+{
+  "type": "node",
+  "id": 658841597,
+  "lat": 26.0572253,
+  "lon": 50.6170822,
+  "tags": {
+    "country_code": "BH",
+    "name": "عسكر",
+    "name:ar": "عسكر",
+    "name:en": "Askar",
+    "name:fa": "عسكر",
+    "name:ml": "അസ്കർ",
+    "place": "village",
+    "wikipedia": "ar:قرية عسكر"
+  }
+},
+{
+  "type": "node",
+  "id": 659277749,
+  "lat": 26.0651104,
+  "lon": 50.5122187,
+  "tags": {
+    "int_name": "Dar Kulayb",
+    "name": "دار كليب",
+    "name:ar": "دار كُلَيب",
+    "name:cs": "Dár Kulajb",
+    "name:en": "Dar Kulayb",
+    "name:fa": "دار كليب",
+    "name:ml": "ദാർ കുലൈബ്",
+    "place": "town",
+    "wikidata": "Q5221908",
+    "wikipedia": "دار كليب"
+  }
+},
+{
+  "type": "node",
+  "id": 659360718,
+  "lat": 26.1267463,
+  "lon": 50.4983356,
+  "tags": {
+    "alt_name:en": "Madinat Hamad",
+    "int_name": "Madinat Hamad",
+    "name": "مدينة حمد",
+    "name:ar": "مدينة حمد",
+    "name:cs": "Madínat Hamad",
+    "name:de": "Hamad",
+    "name:en": "Hamad Town",
+    "name:es": "Madinat Hamad",
+    "name:fa": "شهرک حمد",
+    "name:fr": "Hamad Town",
+    "name:ml": "ഹമദ് ടൗൺ",
+    "place": "town",
+    "population": "133350",
+    "wikidata": "Q2088687",
+    "wikipedia": "en:Hamad Town"
+  }
+},
+{
+  "type": "node",
+  "id": 659462987,
+  "lat": 26.1138329,
+  "lon": 50.4809962,
+  "tags": {
+    "int_name": "Karzakkan",
+    "name": "كرزكان",
+    "name:ar": "كرزكان",
+    "name:cs": "Karzakan",
+    "name:de": "Karzakan",
+    "name:en": "Karzakan",
+    "name:es": "Karzakan",
+    "name:fa": "كرزكان",
+    "name:fr": "Karzakan",
+    "name:ml": "കർസക്കാൻ",
+    "place": "village",
+    "wikidata": "Q985377",
+    "wikipedia": "en:كرزكان"
+  }
+},
+{
+  "type": "node",
+  "id": 793129863,
+  "lat": 26.2382000,
+  "lon": 50.5384949,
+  "tags": {
+    "long_name": "ضاحية السيف",
+    "long_name:ar": "ضاحية السيف",
+    "name": "السيف",
+    "name:ar": "السيف",
+    "name:en": "Seef",
+    "name:fa": "سیف",
+    "name:ml": "സീഫ്",
+    "name:ur": "سیف",
+    "place": "suburb",
+    "wikidata": "Q7445721",
+    "wikipedia": "ar:ضاحية السيف"
+  }
+},
+{
+  "type": "node",
+  "id": 1140583856,
+  "lat": 26.2184058,
+  "lon": 50.6111204,
+  "tags": {
+    "name": "الفاتح",
+    "name:ar": "الفاتح",
+    "name:en": "Al Fatih",
+    "name:fa": "فاتح",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1149610892,
+  "lat": 26.2259731,
+  "lon": 50.5930672,
+  "tags": {
+    "name": "القضيبية",
+    "name:ar": "القضيبية",
+    "name:en": "Al-Qudaibiya",
+    "name:en1": "Gudaibiya",
+    "name:fa": "قضیبیه",
+    "name:ml": "ഗുദൈബിയ",
+    "place": "suburb",
+    "wikipedia": "ar:القضيبية"
+  }
+},
+{
+  "type": "node",
+  "id": 1170689136,
+  "lat": 26.2306683,
+  "lon": 50.5873935,
+  "tags": {
+    "name": "الحورة",
+    "name:ar": "الحورة",
+    "name:en": "Al Hoora",
+    "name:fa": "حوره",
+    "name:ml": "അൽ-ഹൂറ",
+    "place": "suburb",
+    "wikipedia": "ar:الحورة"
+  }
+},
+{
+  "type": "node",
+  "id": 1172944773,
+  "lat": 26.2033736,
+  "lon": 50.5971766,
+  "tags": {
+    "name": "أم الحصم",
+    "name:ar": "أم الحصم",
+    "name:en": "Um Al Hassam",
+    "name:fa": "ام الحصم",
+    "place": "suburb",
+    "wikipedia": "ar:أم الحصم"
+  }
+},
+{
+  "type": "node",
+  "id": 1236774126,
+  "lat": 26.2553466,
+  "lon": 50.3179527,
+  "tags": {
+    "alt_name": "بني كبير",
+    "int_name": "Banī Kabīr, Bani Kabir",
+    "name": "بني كبير",
+    "name:ar": "بني كبير",
+    "name:ar1": "بني كبير",
+    "name:de": "Bani Kabir",
+    "name:en": "Bani Kabir",
+    "name:fr": "Bani Kabir",
+    "place": "island"
+  }
+},
+{
+  "type": "node",
+  "id": 1300042616,
+  "lat": 26.2082543,
+  "lon": 50.6038961,
+  "tags": {
+    "country_code": "BH",
+    "name": "الغريفة",
+    "name:ar": "الغريفة",
+    "name:en": "Al Ghurayfah",
+    "name:fa": "غریفه",
+    "place": "village",
+    "wikipedia": "ar:الغريفة (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 1301842640,
+  "lat": 26.2076433,
+  "lon": 50.5888303,
+  "tags": {
+    "country_code": "BH",
+    "name": "الماحوز",
+    "name:ar": "الماحوز",
+    "name:en": "Al Mahooz",
+    "name:fa": "ماحوز",
+    "place": "village",
+    "wikidata": "Q6734831",
+    "wikipedia": "ar:الماحوز"
+  }
+},
+{
+  "type": "node",
+  "id": 1301842721,
+  "lat": 26.2197138,
+  "lon": 50.5724754,
+  "tags": {
+    "name": "السلمانية",
+    "name:ar": "السلمانية",
+    "name:en": "Al Salmaniya",
+    "name:fa": "سلمانیه",
+    "name:ml": "അൽ-സൽമാനിയ",
+    "place": "suburb",
+    "wikipedia": "ar:السلمانية (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 1305608711,
+  "lat": 26.2016651,
+  "lon": 50.5870016,
+  "tags": {
+    "name": "أم الحصم",
+    "name:ar": "أم الحصم",
+    "name:en": "Umm Al Hassam",
+    "name:fa": "ام الحصم",
+    "name:ml": "ഉമ്മുൽ ഹസം",
+    "place": "suburb",
+    "wikidata": "Q12180369",
+    "wikipedia": "ar:أم الحصم"
+  }
+},
+{
+  "type": "node",
+  "id": 1305608721,
+  "lat": 26.2167384,
+  "lon": 50.5779449,
+  "tags": {
+    "name": "السقية",
+    "name:ar": "السقية",
+    "name:en": "Al-Suqayya",
+    "name:en1": "Suqayya",
+    "name:fa": "سقایه",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1305608753,
+  "lat": 26.2081237,
+  "lon": 50.5826052,
+  "tags": {
+    "name": "بوعشيرة",
+    "name:ar": "بوعشيرة",
+    "name:en": "Bu Ashira",
+    "name:fa": "بوعشیره",
+    "name:ml": "ബു ആഷിറ",
+    "place": "suburb",
+    "wikidata": "Q4982050",
+    "wikipedia": "ar:بوعشيرة"
+  }
+},
+{
+  "type": "node",
+  "id": 1313924864,
+  "lat": 26.2169148,
+  "lon": 50.5515253,
+  "tags": {
+    "country_code": "BH",
+    "name": "البرهامة",
+    "name:ar": "البرهامة",
+    "name:en": "Al-Burhama",
+    "name:fa": "برهامه",
+    "name:ml": "അൽ-ബുർഹാമ",
+    "place": "village",
+    "wikidata": "Q12184424",
+    "wikipedia": "ar:البرهامة"
+  }
+},
+{
+  "type": "node",
+  "id": 1313924925,
+  "lat": 26.2105388,
+  "lon": 50.5611995,
+  "tags": {
+    "name": "الزنج",
+    "name:ar": "الزنج",
+    "name:en": "Zinj",
+    "name:fa": "زنج",
+    "name:ml": "സിൻജ്",
+    "place": "village",
+    "wikidata": "Q8072422",
+    "wikipedia": "ar:الزنج (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 1313924970,
+  "lat": 26.2182278,
+  "lon": 50.5615943,
+  "tags": {
+    "name": "حدائق خليل كانو",
+    "name:ar": "حدائق خليل كانو",
+    "name:en": "Khalil Kanoo Gardens",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1812751158,
+  "lat": 26.2947431,
+  "lon": 50.6664450,
+  "tags": {
+    "name": "جزر أمواج",
+    "name:ar": "جزر أمواج",
+    "name:cs": "Amwajské ostrovy",
+    "name:en": "Amwaj Islands",
+    "name:es": "Islas Amwaj",
+    "name:fa": "جزایر امواج",
+    "name:fr": "Îles Amwaj",
+    "name:ml": "അംവാജ് ദ്വീപുകൾ",
+    "place": "town",
+    "website": "http://www.amwaj-islands.com/",
+    "wikidata": "Q2616820",
+    "wikipedia": "ar:جزر أمواج"
+  }
+},
+{
+  "type": "node",
+  "id": 1812764496,
+  "lat": 26.2407096,
+  "lon": 50.5660968,
+  "tags": {
+    "name": "جزيرة الريف",
+    "name:en": "Reef Island",
+    "name:fa": "جزیره ریف",
+    "name:ml": "റീഫ് ദ്വീപ്",
+    "place": "island",
+    "website": "https://www.reef-island.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1812764507,
+  "lat": 26.3139967,
+  "lon": 50.6371850,
+  "tags": {
+    "name": "Diyar Al Muharraq",
+    "name:en": "Diyar Al Muharraq",
+    "place": "island",
+    "website": "https://www.diyar.bh/"
+  }
+},
+{
+  "type": "node",
+  "id": 1812764512,
+  "lat": 26.2480798,
+  "lon": 50.5808168,
+  "tags": {
+    "name": "خليج البحرين",
+    "name:ar": "خليج البحرين",
+    "name:de": "Bahrain-Bucht",
+    "name:en": "Bahrain Bay",
+    "name:fa": "خلیج بحرین",
+    "place": "island",
+    "website": "https://www.bahrainbay.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1906802064,
+  "lat": 26.2848655,
+  "lon": 50.6243319,
+  "tags": {
+    "country_code": "BH",
+    "name": "الدير",
+    "name:ar": "الدير",
+    "name:en": "Al Dair",
+    "name:fa": "دير",
+    "place": "village",
+    "wikipedia": "ar:الدير (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 1912651775,
+  "lat": 26.2826413,
+  "lon": 50.6334814,
+  "tags": {
+    "country_code": "BH",
+    "name": "سماهيج",
+    "name:ar": "سماهيج",
+    "name:en": "Samaheej",
+    "name:fa": "سماهيج",
+    "place": "village",
+    "wikipedia": "ar:سماهيج"
+  }
+},
+{
+  "type": "node",
+  "id": 1925122600,
+  "lat": 26.2811967,
+  "lon": 50.6594741,
+  "tags": {
+    "name": "جود",
+    "name:ar": "جود",
+    "name:en": "Jood",
+    "place": "island"
+  }
+},
+{
+  "type": "node",
+  "id": 1934092516,
+  "lat": 26.2536072,
+  "lon": 50.6388545,
+  "tags": {
+    "country_code": "BH",
+    "int_name": "Arad",
+    "name": "عراد",
+    "name:ar": "عراد",
+    "name:cs": "Arad",
+    "name:en": "Arad",
+    "name:fa": "عراد",
+    "name:ml": "അറാദ്",
+    "place": "town",
+    "wikidata": "Q2263927",
+    "wikipedia": "ar:عراد (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 1934092520,
+  "lat": 26.2910934,
+  "lon": 50.6623956,
+  "tags": {
+    "name": "Asdaf",
+    "name:en": "Asdaf",
+    "place": "island"
+  }
+},
+{
+  "type": "node",
+  "id": 1935263128,
+  "lat": 26.2440537,
+  "lon": 50.6528891,
+  "tags": {
+    "name": "الحد",
+    "name:ar": "الحد",
+    "name:cs": "al-Hidd",
+    "name:en": "Al-Hidd",
+    "name:fa": "حد",
+    "name:fr": "Al-Hadd",
+    "name:ml": "അൽ-ഹിദ്",
+    "place": "town",
+    "population": "12797",
+    "wikidata": "Q3360322",
+    "wikipedia": "en:Al Hidd"
+  }
+},
+{
+  "type": "node",
+  "id": 1941042371,
+  "lat": 26.2902494,
+  "lon": 50.6737292,
+  "tags": {
+    "name": "Murjan",
+    "name:en": "Murjan",
+    "place": "island"
+  }
+},
+{
+  "type": "node",
+  "id": 1941042372,
+  "lat": 26.2961929,
+  "lon": 50.6704897,
+  "tags": {
+    "name": "Najmah",
+    "name:en": "Najmah",
+    "place": "island"
+  }
+},
+{
+  "type": "node",
+  "id": 2125987766,
+  "lat": 26.2719165,
+  "lon": 50.6028404,
+  "tags": {
+    "name": "بسيتين",
+    "name:ar": "بسيتين",
+    "name:en": "Busaiteen",
+    "name:fa": "بسيتين",
+    "name:ml": "ബുസൈത്തീൻ",
+    "place": "town",
+    "population": "19185",
+    "wikidata": "Q5001253"
+  }
+},
+{
+  "type": "node",
+  "id": 2133495532,
+  "lat": 26.2408808,
+  "lon": 50.6349316,
+  "tags": {
+    "name": "ﺣﺎﻟﺔ اﻟﺳﻟطﺔ",
+    "name:ar": "ﺣﺎﻟﺔ اﻟﺳﻟطﺔ",
+    "name:en": "Halat Al-Sletah",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 2141284320,
+  "lat": 26.1544539,
+  "lon": 50.5273639,
+  "tags": {
+    "country_code": "BH",
+    "name": "عالي",
+    "name:ar": "عالي",
+    "name:cs": "Álí",
+    "name:de": "A'ali",
+    "name:en": "A'ali",
+    "name:es": "A'ali",
+    "name:fa": "عالی",
+    "name:fr": "A'ali",
+    "name:kn": "ಅಆಲಿ",
+    "name:ko": "아알리",
+    "name:ml": "ആലി",
+    "place": "city",
+    "population": "100553",
+    "wikidata": "Q2351767",
+    "wikipedia": "ar:عالي (مدينة)"
+  }
+},
+{
+  "type": "node",
+  "id": 2189162638,
+  "lat": 26.0834264,
+  "lon": 50.5489052,
+  "tags": {
+    "int_name": "Awali",
+    "name": "عوالي",
+    "name:ar": "عوالي",
+    "name:en": "Awali",
+    "name:fa": "عوالی",
+    "name:fr": "Awali",
+    "name:ml": "അവാലി",
+    "place": "town",
+    "wikidata": "Q4115261",
+    "wikipedia": "en:Awali"
+  }
+},
+{
+  "type": "node",
+  "id": 2189166838,
+  "lat": 26.1315261,
+  "lon": 50.5503431,
+  "tags": {
+    "name": "الرفاع",
+    "name:ar": "الرفاع",
+    "name:cs": "ar-Riffá",
+    "name:de": "Ar-Riffa",
+    "name:en": "Riffa",
+    "name:es": "Riffa",
+    "name:fa": "رفاع",
+    "name:fr": "Riffa",
+    "name:he": "רפאע",
+    "name:kn": "ರಿಫ್ಫಾ",
+    "name:ko": "리파",
+    "name:ks": "رفاع",
+    "name:ml": "റിഫാ",
+    "name:ru": "Эр-Рифа",
+    "name:ur": "رفاع",
+    "place": "city",
+    "population": "121566",
+    "wikidata": "Q1771398",
+    "wikipedia": "ar:الرفاع"
+  }
+},
+{
+  "type": "node",
+  "id": 2189168653,
+  "lat": 26.2156292,
+  "lon": 50.4523545,
+  "tags": {
+    "name": "البديع",
+    "name:ar": "البديع",
+    "name:en": "Budaiya",
+    "name:fa": "بديع",
+    "name:fr": "Boudaya",
+    "name:ml": "ബുദൈയ",
+    "place": "town",
+    "population": "30702"
+  }
+},
+{
+  "type": "node",
+  "id": 2189170851,
+  "lat": 26.2465946,
+  "lon": 50.6164127,
+  "tags": {
+    "alt_name:ar": "المُحَرَّقْ",
+    "description": "Bahrain's third largest city and former capitall until 1923.",
+    "name": "المحرق",
+    "name:ar": "المحرق",
+    "name:cs": "Muhárrak",
+    "name:de": "al-Muharraq",
+    "name:en": "Muharraq",
+    "name:es": "Muharraq",
+    "name:fa": "محرق",
+    "name:fr": "Muharraq",
+    "name:he": "מוחארק",
+    "name:kn": "ಮುಹರ್ರಕ್",
+    "name:ko": "무하라크",
+    "name:ml": "മുഹറഖ്",
+    "name:ru": "Мухаррак",
+    "name:uk": "Мухаррак",
+    "name:zh": "穆哈拉克",
+    "place": "city",
+    "population": "75000",
+    "source:population": "French Wikipedia",
+    "wikidata": "Q270500",
+    "wikipedia": "en:Muharraq",
+    "wikipedia:ar": "المحرق (مدينة)"
+  }
+},
+{
+  "type": "node",
+  "id": 2363091252,
+  "lat": 26.1331901,
+  "lon": 50.6151344,
+  "tags": {
+    "country_code": "BH",
+    "int_name": "Ma'ameer",
+    "name": "المعامير",
+    "name:ar": "المعامير",
+    "name:en": "Ma'ameer",
+    "name:fa": "معامير",
+    "name:ml": "മാമീർ",
+    "place": "village",
+    "wikidata": "Q6720597",
+    "wikipedia": "ar:المعامير"
+  }
+},
+{
+  "type": "node",
+  "id": 2363170274,
+  "lat": 26.1741995,
+  "lon": 50.5473432,
+  "tags": {
+    "int_name": "Madinat 'Isa",
+    "name": "مدينة عيسى",
+    "name:ar": "مدينة عيسى",
+    "name:en": "Isa Town",
+    "name:fa": "شهرک عیسی",
+    "name:ml": "ഈസ ടൗൺ",
+    "place": "town",
+    "population": "36876",
+    "wikidata": "Q1017673",
+    "wikipedia": "en:Isa Town"
+  }
+},
+{
+  "type": "node",
+  "id": 2363180279,
+  "lat": 26.2163449,
+  "lon": 50.5407172,
+  "tags": {
+    "alt_name": "(جِدْ حَفص)",
+    "int_name": "Jid Hafs",
+    "name": "جِدحفص",
+    "name:ar": "جِدحفص",
+    "name:cs": "Džidd Hafs",
+    "name:en": "Jid Hafs",
+    "name:fa": "جد حفص",
+    "name:kn": "ಜಿದ್ ಹಾಫ್ಸ್",
+    "name:ko": "지드하프스",
+    "name:ml": "ജിദ് ഹഫസ്",
+    "place": "city",
+    "wikipedia": "جد حفص"
+  }
+},
+{
+  "type": "node",
+  "id": 2637045623,
+  "lat": 26.2721709,
+  "lon": 50.6732811,
+  "tags": {
+    "name": "دلمونيا",
+    "name:ar": "دلمونيا",
+    "name:en": "Dilmunia",
+    "name:fa": "دلمونيا",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 4773204241,
+  "lat": 26.2181895,
+  "lon": 50.5227601,
+  "tags": {
+    "name": "Al Hashimi Resident Compound",
+    "name:en": "Al Hashimi Resident Compound",
+    "place": "neighbourhood",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4786434303,
+  "lat": 26.1699425,
+  "lon": 50.5388706,
+  "tags": {
+    "name": "Zayed Town",
+    "name:en": "Zayed Town",
+    "place": "neighbourhood",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4786523569,
+  "lat": 26.1755758,
+  "lon": 50.5356933,
+  "tags": {
+    "name": "Hawarat A'Ali Agricultural Development Centre",
+    "name:en": "Hawarat A'Ali Agricultural Development Centre",
+    "place": "farm",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 6297405057,
+  "lat": 26.2450950,
+  "lon": 50.6440007,
+  "tags": {
+    "name": "الحد",
+    "name:ar": "الحد",
+    "name:en": "Al-Hidd",
+    "name:fa": "حد",
+    "place": "suburb",
+    "population": "25000"
+  }
+},
+{
+  "type": "node",
+  "id": 6306213927,
+  "lat": 26.2774946,
+  "lon": 50.6656464,
+  "tags": {
+    "name": "مدرسة الشويفات الدولية",
+    "name:ar": "مدرسة الشويفات الدولية",
+    "name:en": "The International school of Choueifat",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6744754426,
+  "lat": 25.6277450,
+  "lon": 50.7782078,
+  "tags": {
+    "name": "Bū Sadād",
+    "name:ar": "جُزُر بُو سَدَاد",
+    "place": "archipelago"
+  }
+},
+{
+  "type": "node",
+  "id": 7085015290,
+  "lat": 26.2346174,
+  "lon": 50.5016281,
+  "tags": {
+    "alt_name": "جِد الحاج",
+    "name": "جد الحاج",
+    "name:ar": "جد الحاج",
+    "name:en": "Jid Al-Haj",
+    "name:fa": "جد الحاج",
+    "place": "village",
+    "wikidata": "Q6192110",
+    "wikipedia": "جد الحاج"
+  }
+},
+{
+  "type": "node",
+  "id": 7148749552,
+  "lat": 26.2469272,
+  "lon": 50.4644507,
+  "tags": {
+    "name:en": "Ash Shuraybah",
+    "place": "neighbourhood",
+    "source": "Geonames"
+  }
+},
+{
+  "type": "node",
+  "id": 7192296783,
+  "lat": 26.1584440,
+  "lon": 50.5905728,
+  "tags": {
+    "name": "كمبوند رأس سند",
+    "name:ar": "كمبوند رأس سند",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7192325892,
+  "lat": 26.1501874,
+  "lon": 50.5841248,
+  "tags": {
+    "name": "سند",
+    "name:ar": "سند",
+    "name:en": "Sanad",
+    "name:fa": "سند",
+    "name:ml": "സനദ്",
+    "place": "village",
+    "population": "1314",
+    "wikidata": "Q4166429",
+    "wikipedia": "ar:سند (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 7900674680,
+  "lat": 26.2057374,
+  "lon": 50.5416680,
+  "tags": {
+    "alt_name:ar": "أبو ابهام - ابو بهام - أبو إبهام",
+    "country_code": "BH",
+    "name": "أَبُو بَهَام",
+    "name:ar": "أَبُو بَهَام",
+    "name:en": "Abu Baham",
+    "name:fa": "ابو بهام",
+    "place": "village",
+    "wikidata": "Q4670068",
+    "wikipedia": "en:Abu Baham",
+    "wikipedia:ar": "أبو إبهام"
+  }
+},
+{
+  "type": "node",
+  "id": 8717733242,
+  "lat": 26.1898256,
+  "lon": 50.4941714,
+  "tags": {
+    "country_code": "BH",
+    "name": "سار",
+    "name:ar": "سار",
+    "name:az-Arab": "سار",
+    "name:azb": "سار",
+    "name:de": "Saar",
+    "name:en": "Saar",
+    "name:fa": "سار",
+    "name:ks": "سار",
+    "name:ml": "സാർ",
+    "name:ur": "سار",
+    "place": "village",
+    "population": "6000",
+    "wikipedia": "ar:سار"
+  }
+},
+{
+  "type": "node",
+  "id": 8717747963,
+  "lat": 26.1846000,
+  "lon": 50.5253883,
+  "tags": {
+    "country_code": "BH",
+    "name": "سلماباد",
+    "name:ar": "سلماباد",
+    "name:de": "Salmabad",
+    "name:en": "Salmabad",
+    "name:fa": "سلم‌آباد",
+    "name:ml": "സൽമാബാദ്",
+    "place": "village",
+    "population": "19342",
+    "wikidata": "Q3133688",
+    "wikipedia": "ar:سلماباد"
+  }
+},
+{
+  "type": "node",
+  "id": 9136827420,
+  "lat": 25.9452271,
+  "lon": 50.3596017,
+  "tags": {
+    "alt_name": "خليج البحرين",
+    "int_name": "Gulf of Bahrain,Gulf of Bahrayn,Gulf of Bahrein,Gulf of Baḥrayn,Gulf of Baḩrayn,Khalij al Bahrayn,Khalīj al Baḥrayn,Khalīj al Baḩrayn,khalij aalbahrayn,خَلِيج اَلْبَحْرَيْن, Gulf of Bahrain",
+    "name": "خليج البحرين",
+    "name:ar": "خليج البحرين",
+    "name:de": "Gulf of Bahrain",
+    "name:en": "Gulf of Bahrain",
+    "name:fa": "خلیج بحرین",
+    "name:fr": "Golfe de Bahreïn",
+    "name:ml": "ബഹ്‌റൈൻ ഉൾക്കടൽ",
+    "name:sk": "Bahrajnský záliv",
+    "natural": "water",
+    "place": "locality",
+    "wikidata": "Q2074118",
+    "wikipedia": "en:Gulf of Bahrain"
+  }
+},
+{
+  "type": "node",
+  "id": 12986577755,
+  "lat": 26.2145688,
+  "lon": 50.5201311,
+  "tags": {
+    "name": "القدم",
+    "name:en": "Al Qadam",
+    "name:fa": "قدم",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%82%D8%AF%D9%85_(%D9%82%D8%B1%D9%8A%D8%A9_%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A%D8%A9)"
+  }
+},
+{
+  "type": "node",
+  "id": 12987522272,
+  "lat": 26.2174147,
+  "lon": 50.5041238,
+  "tags": {
+    "name": "أبو صيبع",
+    "name:en": "Abu Saiba",
+    "name:fa": "ابوصیبع",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%B5%D9%8A%D8%A8%D8%B9"
+  }
+},
+{
+  "type": "node",
+  "id": 12987541752,
+  "lat": 26.2097607,
+  "lon": 50.5057933,
+  "tags": {
+    "name": "الشاخورة",
+    "name:en": "Shakhurah",
+    "name:fa": "شاخوره",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B4%D8%A7%D8%AE%D9%88%D8%B1%D8%A9"
+  }
+},
+{
+  "type": "node",
+  "id": 12988091337,
+  "lat": 26.2213681,
+  "lon": 50.5148481,
+  "tags": {
+    "name": "المقشع",
+    "name:en": "Al Maqsha",
+    "name:fa": "مقشع",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D9%82%D8%B4%D8%B9_(%D9%82%D8%B1%D9%8A%D8%A9)"
+  }
+},
+{
+  "type": "node",
+  "id": 12988131590,
+  "lat": 26.2312252,
+  "lon": 50.5109695,
+  "tags": {
+    "name": "كرانة",
+    "name:en": "Karranah",
+    "name:fa": "کرانه",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D9%83%D8%B1%D8%A7%D9%86%D8%A9"
+  }
+},
+{
+  "type": "node",
+  "id": 12988686883,
+  "lat": 26.2155809,
+  "lon": 50.5122621,
+  "tags": {
+    "name": "الحَجَرْ",
+    "name:en": "Al Hajar",
+    "name:fa": "حجر",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%AD%D8%AC%D8%B1_(%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86)"
+  }
+},
+{
+  "type": "node",
+  "id": 12988702966,
+  "lat": 26.2091934,
+  "lon": 50.5381499,
+  "tags": {
+    "name": "المُصلى",
+    "name:en": "Al Musalla",
+    "name:fa": "مصلی",
+    "place": "village",
+    "website": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%B5%D9%84%D9%89_(%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86)"
+  }
+},
+{
+  "type": "node",
+  "id": 12990064428,
+  "lat": 26.2261960,
+  "lon": 50.5452432,
+  "tags": {
+    "name": "السنابِس",
+    "name:en": "Sanabis",
+    "name:fa": "سنابِس",
+    "place": "village",
+    "wikipedia": "سنابس (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 12990121168,
+  "lat": 26.2256568,
+  "lon": 50.5355571,
+  "tags": {
+    "name": "الدِّيْهْ",
+    "name:en": "Daih",
+    "name:fa": "ديه",
+    "place": "village",
+    "wikipedia": "الديه (قرية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12990514067,
+  "lat": 26.2132384,
+  "lon": 50.5277869,
+  "tags": {
+    "name": "جبلة حبشي",
+    "name:en": "Jeblat Hebshi",
+    "name:fa": "جبلت حبشی",
+    "place": "village",
+    "wikipedia": "جبلة حبشي (قرية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12990547612,
+  "lat": 26.2161228,
+  "lon": 50.5358469,
+  "tags": {
+    "name": "عين الدار",
+    "name:fa": "عين الدار",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 12990791508,
+  "lat": 26.2332200,
+  "lon": 50.5185965,
+  "tags": {
+    "name": "القلعة",
+    "name:en": "Al Qalah",
+    "name:fa": "قلعه",
+    "place": "village",
+    "wikipedia": "القلعة (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12991898368,
+  "lat": 26.2296421,
+  "lon": 50.5174612,
+  "tags": {
+    "alt_name": "(حلة العبد الصالح)",
+    "name": "حلة عبد الصالح",
+    "name:en": "Hillat Abdul Saleh",
+    "name:fa": "حلت عبدالصالح",
+    "place": "village",
+    "wikipedia": "حلة العبد الصالح"
+  }
+},
+{
+  "type": "node",
+  "id": 12992825414,
+  "lat": 26.0996276,
+  "lon": 50.4851683,
+  "tags": {
+    "name": "المالكية",
+    "name:en": "Malkiya",
+    "name:fa": "مالکیه",
+    "place": "village",
+    "wikipedia": "المالكية (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 12992854013,
+  "lat": 26.0841444,
+  "lon": 50.4922493,
+  "tags": {
+    "name": "صدد",
+    "name:fa": "صدد",
+    "place": "village",
+    "wikipedia": "صدد (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12992894056,
+  "lat": 26.0754146,
+  "lon": 50.4993047,
+  "tags": {
+    "name": "شَهْرَكَّان",
+    "name:en": "Shahrakkan",
+    "name:fa": "شهركان",
+    "place": "village",
+    "wikipedia": "شهركان"
+  }
+},
+{
+  "type": "node",
+  "id": 12992914948,
+  "lat": 26.1523196,
+  "lon": 50.4973883,
+  "tags": {
+    "name": "بوري",
+    "name:en": "Buri",
+    "name:fa": "بوری",
+    "place": "village",
+    "wikipedia": "بوري (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 12992957224,
+  "lat": 26.1255258,
+  "lon": 50.4774810,
+  "tags": {
+    "name": "دِمِسْتان",
+    "place": "village",
+    "wikipedia": "دمستان"
+  }
+},
+{
+  "type": "node",
+  "id": 12993086626,
+  "lat": 26.1830667,
+  "lon": 50.4661096,
+  "tags": {
+    "name": "الجَنَبِيَة",
+    "name:en": "Janabiyah",
+    "name:fa": "جنبیه",
+    "place": "village",
+    "wikipedia": "الجنبية"
+  }
+},
+{
+  "type": "node",
+  "id": 12994385250,
+  "lat": 26.2261129,
+  "lon": 50.4954180,
+  "tags": {
+    "alt_name": "جَنُّوسَان",
+    "name": "جنوسان",
+    "place": "village",
+    "wikipedia": "جنوسان"
+  }
+},
+{
+  "type": "node",
+  "id": 12994457811,
+  "lat": 26.2292131,
+  "lon": 50.4805603,
+  "tags": {
+    "name": "باربار",
+    "place": "village",
+    "wikipedia": "باربار"
+  }
+},
+{
+  "type": "node",
+  "id": 12994730253,
+  "lat": 26.2109321,
+  "lon": 50.4641830,
+  "tags": {
+    "name": "بني جمرة",
+    "name:en": "Bani Jamrah",
+    "name:fa": "بنی جمره",
+    "place": "village",
+    "wikipedia": "بني جمرة"
+  }
+},
+{
+  "type": "node",
+  "id": 12994773050,
+  "lat": 26.2209589,
+  "lon": 50.4645397,
+  "tags": {
+    "alt_name:ar": "الدُراز",
+    "name": "الدراز",
+    "place": "village",
+    "wikipedia": "الدراز"
+  }
+},
+{
+  "type": "node",
+  "id": 12996328120,
+  "lat": 26.2113289,
+  "lon": 50.4954478,
+  "tags": {
+    "name": "مقابة",
+    "name:en": "Muqaba",
+    "name:fa": "مقابه",
+    "place": "village",
+    "wikidata": "Q6937134",
+    "wikipedia": "ar:مقابة"
+  }
+},
+{
+  "type": "node",
+  "id": 12996332443,
+  "lat": 26.1954592,
+  "lon": 50.5138650,
+  "tags": {
+    "alt_name:ar": "ابو قوة",
+    "alt_name:en": "Bu Quwah",
+    "name": "أبو قوة",
+    "name:en": "Abu Quwah",
+    "name:fa": "ابو قوه",
+    "place": "village",
+    "wikipedia": "أبو قوة"
+  }
+},
+{
+  "type": "node",
+  "id": 12996386420,
+  "lat": 26.2011070,
+  "lon": 50.4644853,
+  "tags": {
+    "name": "القرية",
+    "place": "village",
+    "wikipedia": "القرية (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 12996523161,
+  "lat": 26.2219673,
+  "lon": 50.5406912,
+  "tags": {
+    "name": "مروزان",
+    "name:fa": "مروزان",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 12997580377,
+  "lat": 26.2283281,
+  "lon": 50.5665721,
+  "tags": {
+    "name": "حي النعيم",
+    "name:fa": "محله النعیم",
+    "place": "suburb",
+    "wikipedia": "ar:حي النعيم (المنامة)"
+  }
+},
+{
+  "type": "node",
+  "id": 12997703297,
+  "lat": 26.2371465,
+  "lon": 50.5849785,
+  "tags": {
+    "addr:city": "المنامة",
+    "alt_name:ar": "رأس الرمان - راس رمان",
+    "name": "رأس رمان",
+    "name:fa": "رأس رمان",
+    "place": "suburb",
+    "wikipedia": "ar:رأس الرمان"
+  }
+},
+{
+  "type": "node",
+  "id": 12997703298,
+  "lat": 26.2233872,
+  "lon": 50.5666955,
+  "tags": {
+    "addr:city": "المنامة",
+    "name": "القفول",
+    "name:fa": "قفول",
+    "place": "suburb",
+    "wikipedia": "ar:القفول"
+  }
+},
+{
+  "type": "node",
+  "id": 12997774509,
+  "lat": 26.2237974,
+  "lon": 50.5484501,
+  "tags": {
+    "addr:city": "السنابس",
+    "alt_name:ar": "مَني",
+    "name": "مني",
+    "name:fa": "منی",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 12999257148,
+  "lat": 26.1440865,
+  "lon": 50.4829817,
+  "tags": {
+    "name": "الهملة",
+    "name:en": "Hamalah",
+    "name:fa": "همله",
+    "place": "village",
+    "wikipedia": "ar:الهملة"
+  }
+},
+{
+  "type": "node",
+  "id": 12999427352,
+  "lat": 26.2020174,
+  "lon": 50.4797644,
+  "tags": {
+    "name": "المرخ",
+    "name:en": "Al Markh",
+    "name:fa": "مرخ",
+    "place": "village",
+    "wikipedia": "ar:المرخ"
+  }
+},
+{
+  "type": "node",
+  "id": 12999803627,
+  "lat": 26.1688330,
+  "lon": 50.6261271,
+  "tags": {
+    "alt_name:ar": "المهزة",
+    "country_code": "BH",
+    "name": "مهزة",
+    "name:fa": "مهره",
+    "place": "village",
+    "wikipedia": "ar:المهزة"
+  }
+},
+{
+  "type": "node",
+  "id": 12999818580,
+  "lat": 26.2331502,
+  "lon": 50.4540717,
+  "tags": {
+    "alt_name": "مدينة سلمان",
+    "alt_name:en": "Salman City",
+    "alt_name:fa": "شهر سلمان",
+    "country_code": "BH",
+    "name": "المدينة الشمالية",
+    "name:ar": "المدينة الشمالية",
+    "name:en": "Northern City",
+    "name:fa": "شهر شمالی",
+    "name:ko": "살만시티",
+    "place": "city",
+    "wikidata": "Q18354858",
+    "wikipedia": "en:Northern City"
+  }
+},
+{
+  "type": "node",
+  "id": 12999842072,
+  "lat": 26.1603490,
+  "lon": 50.6080955,
+  "tags": {
+    "alt_name:ar": "سترة الخارجية",
+    "country_code": "BH",
+    "name": "الخارجية",
+    "name:fa": "خارجیه",
+    "place": "village",
+    "wikipedia": "ar:الخارجية (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12999842074,
+  "lat": 26.1579200,
+  "lon": 50.6157442,
+  "tags": {
+    "name": "واديان",
+    "name:fa": "واديان",
+    "place": "village",
+    "wikipedia": "ar:واديان (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12999864643,
+  "lat": 26.1660618,
+  "lon": 50.6184376,
+  "tags": {
+    "alt_name:ar": "مرقوبان",
+    "country_code": "BH",
+    "name": "مركوبان",
+    "name:fa": "مركوبان",
+    "place": "village",
+    "wikipedia": "ar:مرقوبان (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12999962505,
+  "lat": 26.1602889,
+  "lon": 50.6264304,
+  "tags": {
+    "country_code": "BH",
+    "name": "سفالة",
+    "name:fa": "سفاله",
+    "place": "village",
+    "wikipedia": "ar:سفالة (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12999962506,
+  "lat": 26.1707326,
+  "lon": 50.6072530,
+  "tags": {
+    "country_code": "BH",
+    "name": "القرية (سترة)",
+    "name:fa": "قریه",
+    "place": "village",
+    "wikipedia": "ar:القرية (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 12999962507,
+  "lat": 26.1596635,
+  "lon": 50.6210356,
+  "tags": {
+    "country_code": "BH",
+    "name": "أبو العيش",
+    "name:fa": "ابوالعیش",
+    "place": "village",
+    "wikipedia": "ar:أبو العيش (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 13001897554,
+  "lat": 26.1683603,
+  "lon": 50.5720180,
+  "tags": {
+    "alt_name:ar": "جِرداب",
+    "country_code": "BH",
+    "name": "جرداب",
+    "name:en": "Jurdab",
+    "name:fa": "جرداب",
+    "place": "village",
+    "wikipedia": "ar:جرداب"
+  }
+},
+{
+  "type": "node",
+  "id": 13001946264,
+  "lat": 26.2307313,
+  "lon": 50.5277513,
+  "tags": {
+    "country_code": "BH",
+    "name": "كرباباد",
+    "name:en": "Karbabad",
+    "name:fa": "كرباباد",
+    "place": "village",
+    "wikipedia": "ar:كرباباد"
+  }
+},
+{
+  "type": "node",
+  "id": 13001990625,
+  "lat": 26.2101318,
+  "lon": 50.5464421,
+  "tags": {
+    "alt_name:ar": "طَشَّانْ",
+    "country_code": "BH",
+    "name": "طشان",
+    "name:en": "Tashan",
+    "name:fa": "طشان",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 13002057658,
+  "lat": 26.2064914,
+  "lon": 50.5558098,
+  "tags": {
+    "alt_name:ar": "بِلاد القديم - البلاد",
+    "country_code": "BH",
+    "name": "البلاد القديم",
+    "name:fa": "بلاد القدیم",
+    "place": "village",
+    "wikipedia": "ar:بلاد القديم"
+  }
+},
+{
+  "type": "node",
+  "id": 13002062018,
+  "lat": 26.1818272,
+  "lon": 50.5543027,
+  "tags": {
+    "alt_name:ar": "الكَوَرَةَ",
+    "country_code": "BH",
+    "name": "الكورة",
+    "name:en": "Kawarah",
+    "name:fa": "کوره",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13002316027,
+  "lat": 26.2030580,
+  "lon": 50.5302847,
+  "tags": {
+    "country_code": "BH",
+    "name": "السهلة الشمالية",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 13002316028,
+  "lat": 26.2033925,
+  "lon": 50.5361934,
+  "tags": {
+    "country_code": "BH",
+    "name": "السهلة الجنوبية",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 13002316029,
+  "lat": 26.2019559,
+  "lon": 50.5338781,
+  "tags": {
+    "country_code": "BH",
+    "name": "السهلة",
+    "place": "village",
+    "wikipedia": "ar:السهلة (قرية بحرينية)"
+  }
+},
+{
+  "type": "node",
+  "id": 13002332712,
+  "lat": 26.2168326,
+  "lon": 50.5612900,
+  "tags": {
+    "country_code": "BH",
+    "name": "الصالحية",
+    "name:en": "Salihiya",
+    "name:fa": "صالحیه",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13002578562,
+  "lat": 26.1789123,
+  "lon": 50.5625783,
+  "tags": {
+    "alt_name:ar": "جد علي -جِد علي - جِدعلي",
+    "name": "جدعلي",
+    "name:en": "Jid Ali",
+    "name:fa": "جدعلی",
+    "place": "village",
+    "wikipedia": "ar:جد علي"
+  }
+},
+{
+  "type": "node",
+  "id": 13002617014,
+  "lat": 26.1437080,
+  "lon": 50.6027629,
+  "tags": {
+    "country_code": "BH",
+    "name": "العكر",
+    "name:en": "Al Eker",
+    "name:fa": "عكر",
+    "place": "village",
+    "wikipedia": "ar:العكر"
+  }
+},
+{
+  "type": "node",
+  "id": 13003031484,
+  "lat": 26.2007563,
+  "lon": 50.5486851,
+  "tags": {
+    "country_code": "BH",
+    "name": "قرية عذاري",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13003053802,
+  "lat": 26.1747978,
+  "lon": 50.9003709,
+  "tags": {
+    "country_code": "BH",
+    "name": "قطعة جرادة",
+    "place": "island",
+    "wikipedia": "ar:قطعة جرادة"
+  }
+},
+{
+  "type": "node",
+  "id": 13013951323,
+  "lat": 26.1936681,
+  "lon": 50.4038557,
+  "tags": {
+    "addr:country": "BH",
+    "alt_name:ar": "جزيرة جِدِة - جزيرة جِدِه",
+    "name": "جزيرة جدة",
+    "place": "island",
+    "wikipedia": "ar:جدة (جزيرة)"
+  }
+},
+{
+  "type": "node",
+  "id": 13358115916,
+  "lat": 26.1907622,
+  "lon": 50.5757205,
+  "tags": {
+    "name": "محافظة العاصمة",
+    "name:ar": "محافظة العاصمة",
+    "name:en": "Capital",
+    "name:fa": "استان عاصمه",
+    "place": "state",
+    "wikidata": "Q528953",
+    "wikipedia": "ar:محافظة العاصمة (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 13358115918,
+  "lat": 26.1779416,
+  "lon": 50.4613213,
+  "tags": {
+    "name": "المحافظة الشمالية",
+    "name:ar": "المحافظة الشمالية",
+    "name:en": "Northern",
+    "name:fa": "استان شمالی",
+    "place": "state",
+    "wikidata": "Q840445",
+    "wikipedia": "ar:المحافظة الشمالية (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 13358115919,
+  "lat": 25.9794680,
+  "lon": 50.5594055,
+  "tags": {
+    "name": "المحافظة الجنوبية",
+    "name:ar": "المحافظة الجنوبية",
+    "name:en": "Southern",
+    "name:fa": "استان جنوبی",
+    "name:uk": "Південна мухафаза",
+    "place": "state",
+    "wikidata": "Q838532",
+    "wikipedia": "ar:المحافظة الجنوبية (البحرين)"
+  }
+},
+{
+  "type": "node",
+  "id": 13607853385,
+  "lat": 26.2070386,
+  "lon": 50.6099286,
+  "tags": {
+    "name": "مواقع الهجوم الإيرانية",
+    "name:ar": "مواقع الهجوم الإيرانية",
+    "name:en": "Iranian attack site",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 13633331869,
+  "lat": 26.3597892,
+  "lon": 50.6646213,
+  "tags": {
+    "name": "محافظة المحرق",
+    "name:ar": "محافظة المحرق",
+    "name:en": "Muharraq",
+    "name:fa": "استان محرق",
+    "place": "state",
+    "wikidata": "Q375630",
+    "wikipedia": "ar:محافظة المحرق"
+  }
+}
+
+  ]
+}

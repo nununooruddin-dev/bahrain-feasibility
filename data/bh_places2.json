@@ -1,0 +1,943 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-06-20T18:36:11Z",
+    "timestamp_areas_base": "2026-06-20T06:11:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 12982143,
+  "center": {
+    "lat": 26.1304970,
+    "lon": 50.6568130
+  },
+  "tags": {
+    "name:en": "Al Dar Island",
+    "natural": "coastline",
+    "place": "islet",
+    "source": "PGS",
+    "website": "https://www.aldarislands.com/",
+    "wikipedia": "en:Al Dar Island"
+  }
+},
+{
+  "type": "way",
+  "id": 168890131,
+  "center": {
+    "lat": 26.2473146,
+    "lon": 50.5814546
+  },
+  "tags": {
+    "name": "Four Seasons Hotel",
+    "name:de": "Vier-Jahreszeiten-Hotel",
+    "name:en": "Four Seasons Hotel",
+    "natural": "coastline",
+    "place": "islet",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 200298897,
+  "center": {
+    "lat": 26.0506695,
+    "lon": 50.6320622
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 273595201,
+  "center": {
+    "lat": 26.2304107,
+    "lon": 50.5612868
+  },
+  "tags": {
+    "name": "Pearl Roundabout",
+    "name:de": "Perlenplatz",
+    "place": "square",
+    "wikidata": "Q383586"
+  }
+},
+{
+  "type": "way",
+  "id": 288834721,
+  "center": {
+    "lat": 26.1339062,
+    "lon": 50.5921730
+  },
+  "tags": {
+    "alt_name:ar": "نويدرات",
+    "area": "yes",
+    "country_code": "BH",
+    "name": "النويدرات",
+    "name:en": "Nuwaidrat",
+    "name:fa": "نويدرات",
+    "place": "village",
+    "wikidata": "Q3299616"
+  }
+},
+{
+  "type": "way",
+  "id": 294607270,
+  "center": {
+    "lat": 26.1626413,
+    "lon": 50.5461497
+  },
+  "tags": {
+    "name": "Education Zone",
+    "name:ar": "المنطقة التعليمية",
+    "name:en": "Education Zone",
+    "name:fa": "منطقه آموزشی",
+    "place": "neighbourhood",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 484588141,
+  "center": {
+    "lat": 26.2076875,
+    "lon": 50.5335628
+  },
+  "tags": {
+    "name": "Villas Baqer",
+    "name:en": "Villas Baqer",
+    "place": "neighbourhood",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 672445178,
+  "center": {
+    "lat": 26.2740980,
+    "lon": 50.6521133
+  },
+  "tags": {
+    "name": "قلالي",
+    "name:ar": "قلالي",
+    "name:en": "Galali",
+    "place": "suburb",
+    "wikidata": "Q5517918"
+  }
+},
+{
+  "type": "way",
+  "id": 718207203,
+  "center": {
+    "lat": 25.6751654,
+    "lon": 50.7843152
+  },
+  "tags": {
+    "name": "أم جني",
+    "name:ar": "أم جني",
+    "name:en": "Umm Jinni",
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 718207204,
+  "center": {
+    "lat": 25.6626848,
+    "lon": 50.7751138
+  },
+  "tags": {
+    "landcover": "sand",
+    "name": "أمحزوزة",
+    "name:ar": "أمحزوزة",
+    "name:en": "Muhazwarah (Umm Hazwarah)",
+    "natural": "coastline",
+    "place": "islet",
+    "wikidata": "Q20926129"
+  }
+},
+{
+  "type": "way",
+  "id": 718207205,
+  "center": {
+    "lat": 25.7520566,
+    "lon": 50.7665228
+  },
+  "tags": {
+    "name": "رَبَض اَلْغَرْبِيَّة",
+    "name:ar": "رَبَض اَلْغَرْبِيَّة",
+    "name:en": "Rubud Al Gharbiyah",
+    "natural": "coastline",
+    "place": "island",
+    "wikidata": "Q20917156"
+  }
+},
+{
+  "type": "way",
+  "id": 718207206,
+  "center": {
+    "lat": 25.7509730,
+    "lon": 50.7830290
+  },
+  "tags": {
+    "name": "رَبَض اَلشَّرْقِيَّة",
+    "name:ar": "رَبَض اَلشَّرْقِيَّة",
+    "name:en": "Rubud Al Sharqiyah",
+    "natural": "coastline",
+    "place": "island",
+    "wikidata": "Q20917157"
+  }
+},
+{
+  "type": "way",
+  "id": 718207207,
+  "center": {
+    "lat": 25.6748347,
+    "lon": 50.8114591
+  },
+  "tags": {
+    "name": "سُوَاد اَلشَّمَالِيَّة",
+    "name:ar": "سُوَاد اَلشَّمَالِيَّة",
+    "name:en": "Suwād ash Shamālīyah",
+    "natural": "coastline",
+    "place": "island",
+    "wikidata": "Q20917188"
+  }
+},
+{
+  "type": "way",
+  "id": 726017298,
+  "center": {
+    "lat": 26.1978448,
+    "lon": 50.4106513
+  },
+  "tags": {
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 726017301,
+  "center": {
+    "lat": 26.1585293,
+    "lon": 50.3812348
+  },
+  "tags": {
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 726017302,
+  "center": {
+    "lat": 26.1607845,
+    "lon": 50.3823761
+  },
+  "tags": {
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 747496738,
+  "center": {
+    "lat": 26.2544890,
+    "lon": 50.6636929
+  },
+  "tags": {
+    "name": "Block 101",
+    "place": "neighbourhood",
+    "source": "local knowledge"
+  }
+},
+{
+  "type": "way",
+  "id": 777109085,
+  "center": {
+    "lat": 26.2067983,
+    "lon": 50.5707938
+  },
+  "tags": {
+    "name": "بوغزال",
+    "name:ar": "بوغزال",
+    "name:azb": "بوغزال",
+    "name:en": "Bu Ghazal",
+    "name:fa": "بوغزال",
+    "place": "suburb",
+    "wikidata": "Q4982059",
+    "wikipedia": "ar:بوغزال"
+  }
+},
+{
+  "type": "way",
+  "id": 777120427,
+  "center": {
+    "lat": 26.2137578,
+    "lon": 50.5870039
+  },
+  "tags": {
+    "name": "Adliya",
+    "name:ar": "العدلية",
+    "name:fa": "عدلیه",
+    "name:ml": "അദ്ലിയ",
+    "place": "suburb",
+    "wikidata": "Q4683326",
+    "wikipedia": "en:Adliya"
+  }
+},
+{
+  "type": "way",
+  "id": 777120428,
+  "center": {
+    "lat": 26.2450046,
+    "lon": 50.5715661
+  },
+  "tags": {
+    "name": "الواجهة البحرية",
+    "name:ar": "الواجهة البحرية",
+    "name:en": "Sea Front",
+    "name:fa": "جبهه دریا",
+    "name:fr": "Front de Mer",
+    "name:ur": "سمندری محاذ",
+    "place": "suburb"
+  }
+},
+{
+  "type": "way",
+  "id": 777120429,
+  "center": {
+    "lat": 26.2263730,
+    "lon": 50.5530399
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Suwayfiya",
+    "name:ar": "السويفية",
+    "name:fa": "سویفیه",
+    "name:ml": "സുവൈഫിയ",
+    "place": "suburb"
+  }
+},
+{
+  "type": "way",
+  "id": 824627762,
+  "center": {
+    "lat": 26.2990029,
+    "lon": 50.6638342
+  },
+  "tags": {
+    "name": "Tala Island",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 829212873,
+  "center": {
+    "lat": 25.8518569,
+    "lon": 50.6074530
+  },
+  "tags": {
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 829216573,
+  "center": {
+    "lat": 25.8076016,
+    "lon": 50.6821217
+  },
+  "tags": {
+    "name": "جزيرة مشتان",
+    "name:ar": "جزيرة مشتان",
+    "name:en": "Mashtan Island",
+    "natural": "coastline",
+    "place": "islet",
+    "wikidata": "Q20926127"
+  }
+},
+{
+  "type": "way",
+  "id": 961316165,
+  "center": {
+    "lat": 26.0573009,
+    "lon": 50.5288561
+  },
+  "tags": {
+    "place": "square"
+  }
+},
+{
+  "type": "way",
+  "id": 961316179,
+  "center": {
+    "lat": 26.1078912,
+    "lon": 50.5324150
+  },
+  "tags": {
+    "name": "Prayer Ground",
+    "place": "square"
+  }
+},
+{
+  "type": "way",
+  "id": 961316194,
+  "center": {
+    "lat": 26.1005543,
+    "lon": 50.5324811
+  },
+  "tags": {
+    "name": "Prayer Ground",
+    "place": "square"
+  }
+},
+{
+  "type": "way",
+  "id": 968435654,
+  "center": {
+    "lat": 26.2019971,
+    "lon": 50.4470990
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 968435656,
+  "center": {
+    "lat": 26.2027482,
+    "lon": 50.4478302
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 1180067439,
+  "center": {
+    "lat": 26.1065068,
+    "lon": 50.4697173
+  },
+  "tags": {
+    "image": "https://photos.app.goo.gl/eodRhJLP81fvECeT6",
+    "lifeguard": "no",
+    "name": "ساحل كرزكان",
+    "name:ar": "ساحل كرزكان",
+    "name:en": "Karzakkan Beach",
+    "natural": "beach",
+    "place": "village",
+    "supervised": "no",
+    "wikipedia": "كرزكان"
+  }
+},
+{
+  "type": "way",
+  "id": 1240167012,
+  "center": {
+    "lat": 26.2217955,
+    "lon": 50.5291424
+  },
+  "tags": {
+    "place": "island"
+  }
+},
+{
+  "type": "way",
+  "id": 1294604502,
+  "center": {
+    "lat": 25.9937386,
+    "lon": 50.5826624
+  },
+  "tags": {
+    "area": "yes",
+    "highway": "footway",
+    "name": "Tree of Life Visitor Center",
+    "place": "square"
+  }
+},
+{
+  "type": "way",
+  "id": 1361432915,
+  "center": {
+    "lat": 26.2900669,
+    "lon": 50.6577152
+  },
+  "tags": {
+    "place": "island"
+  }
+},
+{
+  "type": "way",
+  "id": 1368810460,
+  "center": {
+    "lat": 26.1298804,
+    "lon": 50.6583862
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 1368810461,
+  "center": {
+    "lat": 26.1304142,
+    "lon": 50.6587435
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 1368810462,
+  "center": {
+    "lat": 26.1311354,
+    "lon": 50.6587647
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 1368810463,
+  "center": {
+    "lat": 26.1317903,
+    "lon": 50.6585694
+  },
+  "tags": {
+    "natural": "coastline",
+    "place": "islet"
+  }
+},
+{
+  "type": "way",
+  "id": 1498081635,
+  "center": {
+    "lat": 26.1980993,
+    "lon": 50.5643119
+  },
+  "tags": {
+    "place": "plot"
+  }
+},
+{
+  "type": "way",
+  "id": 1498083119,
+  "center": {
+    "lat": 26.2711835,
+    "lon": 50.5915801
+  },
+  "tags": {
+    "name": "Al Saya Island",
+    "place": "island"
+  }
+},
+{
+  "type": "relation",
+  "id": 6618107,
+  "center": {
+    "lat": 26.1478074,
+    "lon": 50.6346150
+  },
+  "tags": {
+    "alt_name": "سِتْرَة;جزيرة سترة",
+    "alt_name:ar": "سِتْرَة;جزيرة سترة",
+    "alt_name:en": "As Sitra;Jazīrat Sitrah;Jazīrat as Sitra",
+    "name": "سترة",
+    "name:ar": "سترة",
+    "name:en": "Sitra",
+    "name:fa": "ستره",
+    "name:fr": "Sitra",
+    "name:ru": "Ситра",
+    "name:ur": "سترہ",
+    "place": "island",
+    "population": "81000",
+    "population:date": "2016",
+    "source:population": "Wikipedia",
+    "type": "multipolygon",
+    "wikidata": "Q21052927",
+    "wikipedia": "ar:سترة (البحرين)"
+  }
+},
+{
+  "type": "relation",
+  "id": 9326282,
+  "center": {
+    "lat": 26.2580947,
+    "lon": 50.6479995
+  },
+  "tags": {
+    "description": "ثالث أكبر جزيرة في البحرين.",
+    "image": "https://photos.app.goo.gl/Uyg1c8H4xDy1P85Q6",
+    "name": "جزيرة المحرق",
+    "name:ar": "جزيرة المحرق",
+    "name:cs": "ostrov Muhárrak",
+    "name:en": "Muharraq Island",
+    "name:fa": "جزیره محرق",
+    "name:fr": "île de Muharraq",
+    "name:ru": "Мухаррак",
+    "place": "island",
+    "sorting_name:cs": "Muhárrak",
+    "type": "multipolygon",
+    "wikidata": "Q1344111",
+    "wikipedia": "ar:جزيرة المحرق"
+  }
+},
+{
+  "type": "relation",
+  "id": 9326283,
+  "center": {
+    "lat": 27.2380905,
+    "lon": 51.7498926
+  },
+  "tags": {
+    "alt_name:ar": "خليج البصرة",
+    "alt_name:az": "Bəsrə körfəzi;Ərəb körfəzi",
+    "alt_name:azb": "بصره کؤرفزی",
+    "alt_name:br": "Pleg-mor Arab",
+    "alt_name:bs": "Arapski Zaljev",
+    "alt_name:ckb": "کەنداوی فارس",
+    "alt_name:da": "Den Arabiske Golf",
+    "alt_name:de": "Arabischer Golf",
+    "alt_name:el": "Αραβικός Κόλπος",
+    "alt_name:en": "Arabian Gulf",
+    "alt_name:eo": "La Araba Golfo",
+    "alt_name:es": "El Golfo Árabe",
+    "alt_name:fa": "خلیج عربی",
+    "alt_name:fr": "Le golfe Arabe",
+    "alt_name:he": "אל-חליג' אל-ערבי",
+    "alt_name:hi": "अरब की खाड़ी",
+    "alt_name:hr": "Arapski zaljev",
+    "alt_name:hu": "Arab-öböl",
+    "alt_name:hy": "Արաբական ծոց",
+    "alt_name:io": "La Araba Golfo",
+    "alt_name:ja": "アラビア湾",
+    "alt_name:ko": "아라비아 만",
+    "alt_name:ku": "Kendava Erebî",
+    "alt_name:lfn": "el Golfo Arabe",
+    "alt_name:pl": "Zatoka Arabska",
+    "alt_name:pt": "O golfo arábico",
+    "alt_name:ru": "Арабский залив",
+    "alt_name:sr": "Арапски залив",
+    "alt_name:th": "อ่าวอาหรับ",
+    "alt_name:tr": "Arabi Körfezi",
+    "alt_name:ur": "خلیج عربی",
+    "alt_name:vi": "Vịnh Péc-xích;Vịnh Ả Rập",
+    "alt_name:yi": "די אַראַביש גאַלף",
+    "alt_name:zh": "阿拉伯湾",
+    "gns:dsg": "GULF",
+    "gns:uni": "-2149940",
+    "int_name": "Gulf of Iran;Persian Gulf",
+    "int_name:en": "Gulf of Iran;Persian Gulf",
+    "int_name:fr": "Golfe d’Iran;Golfe Persique",
+    "name": "خلیج فارس - الخليج العربي",
+    "name:ang": "Persian Gulf",
+    "name:ar": "الخليج العربي",
+    "name:arc": "ܒܪܩܩܐ ܥܪܒܝܐ",
+    "name:arz": "الخليج العربى",
+    "name:az": "Fars körfəzi",
+    "name:azb": "فارس کؤرفزی",
+    "name:be": "Персідскі заліў",
+    "name:bn": "পার্সিয়ান উপসাগর",
+    "name:br": "Pleg-mor Pers",
+    "name:bs": "Perzijski Zaljev",
+    "name:ca": "Golf Pèrsic",
+    "name:ckb": "کەنداوی عەرەبی",
+    "name:cs": "Perský záliv",
+    "name:da": "Den Persiske Golf",
+    "name:de": "Persischer Golf",
+    "name:el": "Περσικός Κόλπος",
+    "name:en": "Persian Gulf",
+    "name:eo": "Persa Golfo",
+    "name:es": "Golfo Pérsico",
+    "name:et": "Pärsia laht",
+    "name:eu": "Persiar golkoa",
+    "name:fa": "خلیج فارس",
+    "name:fi": "Persianlahti",
+    "name:fr": "Golfe Persique",
+    "name:glk": "خلیج فارس",
+    "name:he": "המפרץ הפרסי",
+    "name:hi": "फ़ारस की खाड़ी",
+    "name:hr": "Perzijski zaljev",
+    "name:hu": "Perzsa-öböl",
+    "name:hy": "Պարսից ծոց",
+    "name:ia": "Golfo Persic",
+    "name:io": "Persiana gulfo",
+    "name:is": "Persaflói",
+    "name:it": "Golfo Persico",
+    "name:ja": "ペルシア湾",
+    "name:ka": "არაბეთის ყურე",
+    "name:kk": "Парсы шығанағы",
+    "name:ko": "페르시아 만",
+    "name:ku": "Kendava Besreyê",
+    "name:la": "Persici sinus",
+    "name:lt": "Persijos įlanka",
+    "name:ml": "പേർഷ്യൻ ഗൾഫ്",
+    "name:ms": "Teluk Parsi",
+    "name:mzn": "خلیج فارس",
+    "name:nl": "Perzische Golf",
+    "name:no": "Persiabukten",
+    "name:pl": "Zatoka Perska",
+    "name:pnb": "خلیج فارس",
+    "name:ps": "د فارس خليج",
+    "name:pt": "Golfo Pérsico",
+    "name:ru": "Персидский залив",
+    "name:rw": "Ikigobe cy'Abarabu",
+    "name:sk": "Perzský záliv",
+    "name:sl": "Perzijski zaliv",
+    "name:sr": "Персијски залив",
+    "name:sw": "Ghuba ya Uajemi",
+    "name:th": "อ่าวเปอร์เซีย",
+    "name:tk": "Pars Aýlagy",
+    "name:tr": "Basra Körfezi",
+    "name:ug": "Ghuba ya Arabia",
+    "name:uk": "Перська затока",
+    "name:ur": "خلیج فارس",
+    "name:vi": "Vịnh Ba Tư",
+    "name:zh": "波斯湾 / 波斯灣",
+    "name:zh-Hans": "波斯湾",
+    "name:zh-Hant": "波斯灣",
+    "natural": "bay",
+    "place": "sea",
+    "source:int_name": "Limits of Oceans and Seas (IHO S-23), 3rd ed.",
+    "sqkm": "235000",
+    "type": "multipolygon",
+    "wikidata": "Q34675",
+    "wikipedia": "ar:الخليج العربي"
+  }
+},
+{
+  "type": "relation",
+  "id": 9462389,
+  "center": {
+    "lat": 26.1591940,
+    "lon": 50.3966364
+  },
+  "tags": {
+    "name": "جزيرة أم النعسان",
+    "name:ar": "جزيرة أم النعسان",
+    "name:cs": "Umm al-Na'san",
+    "name:en": "Um Al Nasan Island",
+    "name:fa": "ام‌النعسان",
+    "name:fr": "Umm an Nasan",
+    "name:ml": "ഉമ്മുൽ നസാൻ",
+    "name:ur": "ام النعسان",
+    "place": "island",
+    "short_name": "أم النعسان",
+    "short_name:ar": "أم النعسان",
+    "type": "multipolygon",
+    "wikidata": "Q2165200",
+    "wikipedia": "ar:جزيرة أم النعسان"
+  }
+},
+{
+  "type": "relation",
+  "id": 9965640,
+  "center": {
+    "lat": 25.6183537,
+    "lon": 50.7834987
+  },
+  "tags": {
+    "name": "بو تمور",
+    "name:ar": "بو تمور",
+    "name:en": "Bu Tammur",
+    "natural": "sand",
+    "place": "archipelago",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 9965641,
+  "center": {
+    "lat": 25.6962732,
+    "lon": 50.7989372
+  },
+  "tags": {
+    "name": "الحجيات",
+    "name:ar": "الحجيات",
+    "name:en": "Al Hajiyat",
+    "natural": "sand",
+    "place": "archipelago",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 9965642,
+  "center": {
+    "lat": 25.6534361,
+    "lon": 50.8152754
+  },
+  "tags": {
+    "name": "جُزُراَلْوُكُور",
+    "name:ar": "جُزُراَلْوُكُور",
+    "name:en": "Al Wukūr",
+    "natural": "sand",
+    "place": "archipelago",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 12216206,
+  "center": {
+    "lat": 25.6635909,
+    "lon": 50.7757424
+  },
+  "tags": {
+    "name": "جزر حوار",
+    "name:ar": "جزر حوار",
+    "name:az": "Havar",
+    "name:ca": "Illes Hawar",
+    "name:cs": "Hawár",
+    "name:de": "Hawar-Inseln",
+    "name:el": "Νήσοι Χαουάρ",
+    "name:eo": "Insuloj Haŭaroj",
+    "name:es": "Islas Hawar",
+    "name:eu": "Hawar uharteak",
+    "name:fa": "جزایر حوار",
+    "name:fr": "Îles Hawar",
+    "name:he": "איי חוואר",
+    "name:id": "Pulau Hawar",
+    "name:ja": "ハワール諸島",
+    "name:ko": "하와르 군도",
+    "name:lt": "Havaro salos",
+    "name:nb": "Hawarøyene",
+    "name:nl": "Hawar-eilanden",
+    "name:nn": "Hawarøyane",
+    "name:pl": "Hawar (archipelag)",
+    "name:pt": "Ilhas Hauar",
+    "name:ru": "Хавар",
+    "name:sv": "Hawaröarna",
+    "name:tr": "Havar Adaları",
+    "name:ur": "جزائر حوار",
+    "name:zh": "侯瓦尔群岛",
+    "natural": "sand",
+    "place": "archipelago",
+    "type": "multipolygon",
+    "wikidata": "Q1165876",
+    "wikipedia": "en:Hawar Islands"
+  }
+},
+{
+  "type": "relation",
+  "id": 13279626,
+  "center": {
+    "lat": 25.7394759,
+    "lon": 50.8227022
+  },
+  "tags": {
+    "name": "جَزِيرَة عَجِيرَة",
+    "name:ar": "جَزِيرَة عَجِيرَة",
+    "name:en": "Ajirah",
+    "natural": "sand",
+    "place": "islet",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 13279627,
+  "center": {
+    "lat": 25.5716416,
+    "lon": 50.4878730
+  },
+  "tags": {
+    "alt_name": "خليج البحرين",
+    "int_name": "Gulf of Bahrain,Gulf of Bahrayn,Gulf of Bahrein,Gulf of Baḥrayn,Gulf of Baḩrayn,Khalij al Bahrayn,Khalīj al Baḥrayn,Khalīj al Baḩrayn,khalij aalbahrayn,خَلِيج اَلْبَحْرَيْن, Gulf of Bahrain",
+    "name": "خليج البحرين",
+    "name:ar": "خليج البحرين",
+    "name:de": "Golf von Bahrain",
+    "name:en": "Gulf of Bahrain",
+    "name:fa": "خلیج بحرین",
+    "name:fr": "Golfe de Bahreïn",
+    "name:he": "מפרץ בחריין",
+    "name:ml": "ബഹ്‌റൈൻ ഉൾക്കടൽ",
+    "name:ru": "Бахрейнский залив",
+    "natural": "bay",
+    "place": "locality",
+    "type": "multipolygon",
+    "water": "sea",
+    "wikipedia": "en:Gulf of Bahrain"
+  }
+},
+{
+  "type": "relation",
+  "id": 13952318,
+  "center": {
+    "lat": 25.6446470,
+    "lon": 50.7996118
+  },
+  "tags": {
+    "name": "سُوَاد اَلْجَنُوبِيَّة",
+    "name:ar": "سُوَاد اَلْجَنُوبِيَّة",
+    "name:de": "Suwad asch-Schamaliyya",
+    "name:en": "Suwād al Janūbīyah",
+    "place": "island",
+    "type": "multipolygon",
+    "wikidata": "Q20917187"
+  }
+},
+{
+  "type": "relation",
+  "id": 15083640,
+  "center": {
+    "lat": 25.6529759,
+    "lon": 50.7681126
+  },
+  "tags": {
+    "name": "جَزِيرَة حَوَار",
+    "name:ar": "جَزِيرَة حَوَار",
+    "name:en": "Hawar Island",
+    "name:fr": "Hawar",
+    "place": "island",
+    "type": "multipolygon",
+    "wikidata": "Q3544663"
+  }
+},
+{
+  "type": "relation",
+  "id": 18181294,
+  "center": {
+    "lat": 26.1861630,
+    "lon": 50.3220886
+  },
+  "tags": {
+    "alt_name:ar": "الجزيرة الوسطية;الجزيرة الوسطى",
+    "alt_name:cs": "Prostřední ostrov",
+    "alt_name:de": "Zentrale Insel",
+    "alt_name:en": "Middle Island",
+    "name": "جزيرة الملك فهد",
+    "name:ar": "جزيرة الملك فهد",
+    "name:cs": "Pasový ostrov krále Fahda",
+    "name:de": "Passport Island",
+    "name:en": "King Fahd Passport Island",
+    "name:fa": "جزیره ملک فهد",
+    "name:ml": "കിംഗ് ഫഹദ് പാസ്പോർട്ട് ദ്വീപ്",
+    "place": "island",
+    "ref": "embankment no. 4",
+    "short_name:en": "Passport Island",
+    "type": "multipolygon",
+    "wikidata": "Q20191145",
+    "wikipedia": "en:Passport Island"
+  }
+}
+
+  ]
+}

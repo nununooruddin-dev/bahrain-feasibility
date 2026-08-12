@@ -1,0 +1,1792 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahrain Development Feasibility Engine</title>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — "Data-Dense Dashboard" (ui-ux-pro-max)
+   Trust teal + professional blue. Dark-default, light supported.
+   Density 8/10 → 4–32px spacing scale. Motion 3/10 → subtle.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  /* chrome */
+  --bg:        #0b1211;
+  --panel:     #111b1a;
+  --panel-2:   #162322;
+  --raised:    #1b2b29;
+  --line:      #223634;
+  --line-soft: #182726;
+  --ink:       #eaf3f1;
+  --ink-2:     #9fb5b1;
+  --ink-3:     #6d8582;
+  /* brand */
+  --primary:   #14b8a6;
+  --primary-d: #0f766e;
+  --on-primary:#04201d;
+  --accent:    #38bdf8;
+  --primary-wash: rgba(20,184,166,.12);
+  /* status */
+  --good:      #34d399;  --good-wash: rgba(52,211,153,.13);
+  --warn:      #fbbf24;  --warn-wash: rgba(251,191,36,.13);
+  --bad:       #f87171;  --bad-wash:  rgba(248,113,113,.13);
+  /* data series — CVD-validated categorical order (dataviz) */
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+  --seq1:#0d3b4a; --seq2:#125c6f; --seq3:#0e8a91; --seq4:#2bb7ae; --seq5:#7fe3d4;
+  /* map */
+  --sea:#0c1a22; --sea-deep:#081419; --land:#1c2b28; --land-line:#3c5450;
+  --grid:#1e2f2d; --axis:#2b423f;
+  /* space scale (density 8) */
+  --s1x:4px; --s2x:8px; --s3x:12px; --s4x:16px; --s5x:24px; --s6x:32px;
+  --r-sm:6px; --r-md:9px; --r-lg:13px;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28);
+  --dur: 180ms;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --disp: "Avenir Next", "Seravek", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg:#f2f6f5; --panel:#ffffff; --panel-2:#f5faf9; --raised:#eef5f4;
+  --line:#d5e3e0; --line-soft:#e6efed;
+  --ink:#0d1f1d; --ink-2:#4a625f; --ink-3:#7b918e;
+  --primary:#0f766e; --primary-d:#0b5c56; --on-primary:#ffffff; --accent:#0369a1;
+  --primary-wash: rgba(15,118,110,.09);
+  --good:#0ca30c; --good-wash: rgba(12,163,12,.11);
+  --warn:#b7791f; --warn-wash: rgba(251,191,36,.18);
+  --bad:#d03b3b;  --bad-wash: rgba(208,59,59,.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --seq1:#d7f2ee; --seq2:#8fd8d0; --seq3:#3fb3a8; --seq4:#12897f; --seq5:#0a4f4a;
+  --sea:#dbe9ec; --sea-deep:#cbdee2; --land:#eef2ec; --land-line:#b9c7c1;
+  --grid:#e1eae8; --axis:#c2d2cf;
+  --shadow: 0 1px 2px rgba(13,31,29,.05), 0 8px 22px rgba(13,31,29,.07);
+}
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme="dark"])) {
+    color-scheme: light;
+    --bg:#f2f6f5; --panel:#ffffff; --panel-2:#f5faf9; --raised:#eef5f4;
+    --line:#d5e3e0; --line-soft:#e6efed;
+    --ink:#0d1f1d; --ink-2:#4a625f; --ink-3:#7b918e;
+    --primary:#0f766e; --primary-d:#0b5c56; --on-primary:#ffffff; --accent:#0369a1;
+    --primary-wash: rgba(15,118,110,.09);
+    --good:#0ca30c; --good-wash: rgba(12,163,12,.11);
+    --warn:#b7791f; --warn-wash: rgba(251,191,36,.18);
+    --bad:#d03b3b;  --bad-wash: rgba(208,59,59,.10);
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+    --seq1:#d7f2ee; --seq2:#8fd8d0; --seq3:#3fb3a8; --seq4:#12897f; --seq5:#0a4f4a;
+    --sea:#dbe9ec; --sea-deep:#cbdee2; --land:#eef2ec; --land-line:#b9c7c1;
+    --grid:#e1eae8; --axis:#c2d2cf;
+    --shadow: 0 1px 2px rgba(13,31,29,.05), 0 8px 22px rgba(13,31,29,.07);
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.disp { font-family:var(--disp); letter-spacing:-.012em; }
+.mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+h1,h2,h3,h4 { margin:0; font-weight:650; }
+button, select, input { font:inherit; }
+:focus-visible { outline:2px solid var(--primary); outline-offset:2px; border-radius:4px; }
+
+/* ---------- APP SHELL ---------- */
+.app { display:grid; grid-template-columns:212px 1fr; min-height:100vh; }
+.rail {
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  background:var(--panel); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; padding:var(--s5x) var(--s3x);
+  gap:var(--s5x);
+}
+.brand { display:flex; gap:10px; align-items:flex-start; padding:0 var(--s2x); }
+.brand .mark { width:30px; height:30px; flex:none; border-radius:8px;
+  background:linear-gradient(150deg, var(--primary), var(--primary-d));
+  display:grid; place-items:center; color:var(--on-primary); }
+.brand .txt b { display:block; font-size:13.5px; line-height:1.25; font-weight:700; }
+.brand .txt span { font-size:10.5px; color:var(--ink-3); letter-spacing:.07em; text-transform:uppercase; }
+.navlist { display:flex; flex-direction:column; gap:2px; }
+.navlist .lbl { font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:700; padding:0 var(--s2x) var(--s1x); }
+.navlist button {
+  display:flex; align-items:center; gap:10px; width:100%;
+  min-height:44px; padding:0 var(--s3x); cursor:pointer;
+  background:none; border:none; border-radius:var(--r-md);
+  color:var(--ink-2); font-size:13.5px; font-weight:600; text-align:left;
+  transition:background var(--dur) ease, color var(--dur) ease;
+}
+.navlist button svg { flex:none; opacity:.85; }
+.navlist button:hover { background:var(--panel-2); color:var(--ink); }
+.navlist button[aria-current="page"] { background:var(--primary-wash); color:var(--primary); }
+.navlist button[aria-current="page"] svg { opacity:1; }
+.rail .spacer { flex:1; }
+.railfoot { padding:0 var(--s2x); font-size:10.5px; color:var(--ink-3); line-height:1.5; }
+.themebtn {
+  display:flex; align-items:center; gap:8px; width:100%; min-height:40px;
+  padding:0 var(--s3x); margin-bottom:var(--s3x); cursor:pointer;
+  background:var(--panel-2); border:1px solid var(--line); border-radius:var(--r-md);
+  color:var(--ink-2); font-size:12.5px; font-weight:600;
+  transition:color var(--dur) ease, border-color var(--dur) ease;
+}
+.themebtn:hover { color:var(--ink); border-color:var(--ink-3); }
+
+.main { min-width:0; display:flex; flex-direction:column; }
+
+/* ---------- CONTEXT BAR ---------- */
+.ctxbar {
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:var(--s4x); flex-wrap:wrap;
+  padding:var(--s3x) var(--s5x);
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.ctxbar .cx { display:flex; align-items:center; gap:var(--s2x); }
+.ctxbar label { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:700; }
+.ctxbar select {
+  background:var(--panel); color:var(--ink); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:6px 9px; font-size:13px; font-weight:600;
+  min-height:36px; cursor:pointer; transition:border-color var(--dur) ease;
+}
+.ctxbar select:hover { border-color:var(--ink-3); }
+.ctxbar .grow { flex:1; }
+.vpill {
+  display:inline-flex; align-items:center; gap:7px; padding:6px 13px;
+  border-radius:999px; font-size:12px; font-weight:750;
+  letter-spacing:.05em; text-transform:uppercase; white-space:nowrap;
+  border:1px solid transparent;
+}
+.vpill svg { flex:none; }
+.v-dev  { background:var(--good-wash); color:var(--good); border-color:color-mix(in srgb, var(--good) 35%, transparent); }
+.v-marg { background:var(--warn-wash); color:var(--warn); border-color:color-mix(in srgb, var(--warn) 35%, transparent); }
+.v-no   { background:var(--bad-wash);  color:var(--bad);  border-color:color-mix(in srgb, var(--bad) 35%, transparent); }
+
+/* ---------- VIEWS ---------- */
+.view { display:none; padding:var(--s5x); }
+.view.on { display:block; }
+.vhead { margin-bottom:var(--s5x); }
+.vhead h1 { font-size:clamp(21px,2.4vw,27px); }
+.vhead p { margin:6px 0 0; color:var(--ink-2); max-width:74ch; font-size:14px; }
+
+/* ---------- PANEL ---------- */
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); }
+.phead { display:flex; align-items:baseline; gap:var(--s3x); padding:var(--s4x) var(--s4x) 0; flex-wrap:wrap; }
+.phead h2, .phead h3 { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); font-weight:700; }
+.phead .sub { font-size:11.5px; color:var(--ink-3); }
+.pbody { padding:var(--s4x); }
+
+/* ---------- GRIDS ---------- */
+.g-explore { display:grid; grid-template-columns:minmax(330px,440px) 1fr; gap:var(--s4x); align-items:start; }
+.g-model   { display:grid; grid-template-columns:312px 1fr; gap:var(--s4x); align-items:start; }
+.g-2       { display:grid; grid-template-columns:1fr 1fr; gap:var(--s4x); }
+@media (max-width:1180px){ .g-2{grid-template-columns:1fr;} }
+@media (max-width:1024px){ .g-explore,.g-model{grid-template-columns:1fr;} }
+
+/* ---------- MAP ---------- */
+.mapwrap { position:relative; overflow:hidden; }
+.maptools { display:flex; align-items:center; gap:var(--s2x); padding:var(--s3x) var(--s4x); border-bottom:1px solid var(--line-soft); flex-wrap:wrap; }
+.maptools label { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:700; }
+.maptools select { background:var(--panel-2); color:var(--ink); border:1px solid var(--line); border-radius:var(--r-sm); padding:5px 8px; font-size:12.5px; min-height:34px; cursor:pointer; }
+.legend { display:none; align-items:center; gap:4px; margin-left:auto; font-size:10px; color:var(--ink-3); }
+.legend.on { display:flex; }
+.legend i { width:14px; height:9px; border-radius:2px; display:block; }
+#mapholder svg { display:block; width:100%; height:auto; }
+.district { cursor:pointer; }
+.district circle.dot { fill:var(--panel); stroke:var(--ink-2); stroke-width:1.4; transition:r var(--dur) ease; }
+.district:hover circle.dot { stroke:var(--primary); stroke-width:2.2; }
+.district.sel circle.dot { fill:var(--primary); stroke:var(--bg); stroke-width:2; }
+.district.sel circle.ring { fill:none; stroke:var(--primary); stroke-width:1.5; opacity:.9; }
+.district text { font:600 10.5px var(--sans); fill:var(--ink-2); pointer-events:none; paint-order:stroke; stroke:var(--sea); stroke-width:2.6px; }
+.district.sel text { fill:var(--ink); font-weight:750; }
+.district:focus-visible circle.dot { stroke:var(--primary); stroke-width:3; }
+.district line { stroke:var(--ink-3); stroke-width:.8; opacity:.6; }
+.geo-label { font:italic 500 9.5px var(--sans); fill:var(--ink-3); opacity:.9; }
+.mapcap { padding:var(--s3x) var(--s4x); font-size:11px; color:var(--ink-3); border-top:1px solid var(--line-soft); line-height:1.55; }
+.tip {
+  position:absolute; pointer-events:none; z-index:20;
+  background:var(--raised); color:var(--ink); border:1px solid var(--line);
+  font-size:12px; line-height:1.45; padding:7px 10px; border-radius:var(--r-sm);
+  opacity:0; transition:opacity 120ms ease; white-space:nowrap; box-shadow:var(--shadow);
+}
+.tip b { font-variant-numeric:tabular-nums; }
+
+/* chips */
+.chipwrap { border-top:1px solid var(--line-soft); padding:var(--s3x) var(--s4x); }
+.chipnote { font-size:11px; color:var(--ink-3); margin-bottom:var(--s2x); line-height:1.5; }
+.chipnote b { color:var(--ink-2); }
+.chips { display:flex; flex-wrap:wrap; gap:5px; }
+.chips button {
+  cursor:pointer; font-size:11.5px; font-weight:600; color:var(--ink-2);
+  background:var(--panel-2); border:1px solid var(--line); border-radius:999px;
+  padding:5px 11px; min-height:30px; transition:all var(--dur) ease;
+}
+.chips button:hover { color:var(--ink); border-color:var(--ink-3); }
+.chips button.on { background:var(--primary); border-color:var(--primary); color:var(--on-primary); }
+
+/* ---------- SCORES ---------- */
+.scorehead { display:flex; align-items:baseline; gap:var(--s3x); flex-wrap:wrap; margin-bottom:var(--s2x); }
+.scorehead h2 { font-size:23px; }
+.zone { font-size:10.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-2); background:var(--panel-2); border:1px solid var(--line); padding:3px 9px; border-radius:999px; }
+.blurb { color:var(--ink-2); font-size:13.5px; margin:0 0 var(--s4x); max-width:66ch; }
+.bars { display:grid; gap:9px; }
+.bar { display:grid; grid-template-columns:150px 1fr 34px; align-items:center; gap:var(--s3x); }
+.bar .n { font-size:13px; font-weight:600; display:flex; align-items:center; gap:7px; white-space:nowrap; }
+.bar .sw { width:9px; height:9px; border-radius:2px; flex:none; }
+.bar .tk { height:8px; background:var(--raised); border-radius:4px; overflow:hidden; }
+.bar .fl { height:100%; border-radius:4px; }
+.bar .v { font-size:13px; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+.bar.best .n::after { content:"BEST"; font-size:8.5px; font-weight:800; letter-spacing:.06em; color:var(--primary); }
+.drivers { display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:var(--s2x); }
+.drv { background:var(--panel-2); border:1px solid var(--line-soft); border-radius:var(--r-md); padding:9px 11px; }
+.drv .k { font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); font-weight:700; }
+.drv .v { font-size:17px; font-weight:650; font-variant-numeric:tabular-nums; margin-top:1px; }
+.drv .b { height:3px; border-radius:2px; background:var(--line); margin-top:5px; overflow:hidden; }
+.drv .b i { display:block; height:100%; background:var(--primary); border-radius:2px; }
+.callout { padding:var(--s3x) var(--s4x); border-radius:var(--r-md); background:var(--primary-wash);
+  border-left:3px solid var(--primary); font-size:13.5px; }
+.btn {
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  background:var(--primary); color:var(--on-primary); border:none;
+  font-weight:700; font-size:13.5px; padding:0 18px; min-height:44px;
+  border-radius:var(--r-md); transition:filter var(--dur) ease;
+}
+.btn:hover { filter:brightness(1.09); }
+
+/* ---------- INPUTS ---------- */
+.inputs .grp { border-bottom:1px solid var(--line-soft); padding:var(--s4x); }
+.inputs .grp:last-child { border-bottom:none; }
+.inputs .grp h3 { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); font-weight:700; margin-bottom:var(--s3x); }
+.f { display:grid; grid-template-columns:1fr 96px; align-items:center; gap:var(--s2x); margin-bottom:7px; }
+.f label { font-size:12.5px; color:var(--ink-2); }
+.f .u { display:block; font-size:10.5px; color:var(--ink-3); }
+.f input, .f select {
+  background:var(--panel-2); color:var(--ink); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:7px 9px; width:100%; min-height:36px;
+  font-size:13px; font-variant-numeric:tabular-nums; transition:border-color var(--dur) ease;
+}
+.f input:hover, .f select:hover { border-color:var(--ink-3); }
+.f.off { display:none; }
+
+/* ---------- KPI ---------- */
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(146px,1fr)); gap:var(--s3x); margin-bottom:var(--s4x); }
+.kpi { background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s3x) var(--s4x); box-shadow:var(--shadow); }
+.kpi .k { font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); font-weight:750; }
+.kpi .v { font-size:20px; font-weight:650; margin-top:2px; }
+.kpi .s { font-size:11px; color:var(--ink-2); margin-top:1px; }
+.kpi.hi { border-color:var(--primary); background:linear-gradient(180deg, var(--primary-wash), transparent 70%); }
+
+/* ---------- TABLES / ROWS ---------- */
+.rows { font-size:13px; }
+.row { display:grid; grid-template-columns:1fr auto; gap:var(--s3x); padding:6px 0; border-bottom:1px solid var(--line-soft); }
+.row:last-child { border-bottom:none; }
+.row .n { color:var(--ink-2); }
+.row .a { font-variant-numeric:tabular-nums; font-weight:650; }
+.row.tot { border-top:1.5px solid var(--ink-3); border-bottom:none; font-weight:750; margin-top:2px; padding-top:8px; }
+.row.tot .n { color:var(--ink); }
+
+table.grid { border-collapse:collapse; width:100%; }
+table.grid th, table.grid td { padding:7px 9px; text-align:center; font-size:12.5px; font-variant-numeric:tabular-nums; border:1px solid var(--line-soft); }
+table.grid th { font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); font-weight:750; background:var(--panel-2); }
+table.grid td.base { outline:2px solid var(--primary); outline-offset:-2px; font-weight:750; }
+.scrollx { overflow-x:auto; }
+
+details.tv { margin-top:var(--s2x); font-size:12.5px; }
+details.tv summary { cursor:pointer; color:var(--ink-2); font-weight:600; min-height:30px; display:flex; align-items:center; }
+details.tv table { border-collapse:collapse; width:100%; margin-top:6px; }
+details.tv th, details.tv td { text-align:right; padding:3px 7px; border-bottom:1px solid var(--line-soft); font-variant-numeric:tabular-nums; font-size:11.5px; }
+details.tv th:first-child, details.tv td:first-child { text-align:left; }
+details.tv th { font-size:10px; text-transform:uppercase; color:var(--ink-3); }
+
+/* ---------- RANK ---------- */
+.rank { display:grid; grid-template-columns:112px 1fr 58px; align-items:center; gap:var(--s2x); padding:2.5px 0; font-size:12px; }
+.rank .n { color:var(--ink-2); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rank.cur .n { color:var(--primary); font-weight:750; }
+.rank .tk { position:relative; height:15px; }
+.rank .z { position:absolute; top:-1px; bottom:-1px; width:1px; background:var(--axis); }
+.rank .b { position:absolute; top:4px; height:7px; border-radius:3px; }
+.rank.cur .b { outline:1.5px solid var(--primary); outline-offset:1px; }
+.rank .v { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; color:var(--ink-2); }
+.rank.cur .v { color:var(--primary); }
+
+/* ---------- MATRIX ---------- */
+.matrix { border-collapse:separate; border-spacing:2px; width:100%; }
+.matrix th { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); font-weight:750; padding:4px 6px; }
+.matrix th.rowh { text-align:left; font-size:12px; text-transform:none; letter-spacing:0; color:var(--ink-2); font-weight:600; white-space:nowrap; }
+.matrix td { padding:0; }
+.matrix .cell {
+  color:var(--ink);
+  display:flex; align-items:center; justify-content:center; width:100%;
+  min-height:32px; border-radius:var(--r-sm); cursor:pointer; border:1px solid transparent;
+  font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums;
+  transition:transform var(--dur) ease, border-color var(--dur) ease;
+}
+.matrix .cell:hover { transform:scale(1.06); border-color:var(--ink); }
+.matrix .cell.cur { border-color:var(--primary); border-width:2px; }
+.mkey { display:flex; align-items:center; gap:var(--s3x); flex-wrap:wrap; font-size:11px; color:var(--ink-3); margin-top:var(--s3x); }
+.mkey .sw { display:inline-flex; align-items:center; gap:5px; }
+.mkey i { width:15px; height:11px; border-radius:2px; display:block; }
+
+/* ---------- CASES ---------- */
+.cases { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:var(--s4x); }
+.case { display:flex; flex-direction:column; }
+.case .pbody { flex:1; }
+.case h3 { font-size:16px; font-weight:650; }
+.case .meta { font-size:11.5px; color:var(--ink-3); margin:3px 0 9px; }
+.case p { font-size:13px; color:var(--ink-2); margin:0 0 var(--s3x); }
+.case .vs { display:grid; grid-template-columns:1fr 1fr; gap:var(--s2x); }
+.case .vb { border-radius:var(--r-sm); padding:8px 10px; background:var(--panel-2); border:1px solid var(--line-soft); }
+.case .vb .k { font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); font-weight:750; }
+.case .vb .v { font-size:12.5px; font-weight:700; margin-top:1px; }
+.case .vb p { font-size:11px; margin:3px 0 0; }
+.case .verdict { display:flex; align-items:flex-start; gap:7px; font-size:12px; font-weight:650; padding:var(--s3x) var(--s4x); border-top:1px solid var(--line-soft); }
+.case .verdict svg { flex:none; margin-top:1px; }
+.case .verdict.yes { color:var(--good); }
+.case .verdict.part { color:var(--ink-2); }
+
+/* ---------- PROSE ---------- */
+.prose { max-width:78ch; }
+.prose h2 { font-size:17px; margin:var(--s6x) 0 var(--s2x); }
+.prose h2:first-child { margin-top:0; }
+.prose p, .prose li { color:var(--ink-2); font-size:14px; }
+.prose b, .prose strong { color:var(--ink); }
+.prose ul { padding-left:20px; }
+.prose li { margin-bottom:5px; }
+table.prov { border-collapse:collapse; width:100%; font-size:12.5px; margin:var(--s3x) 0; }
+table.prov th, table.prov td { padding:8px 11px; text-align:left; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+table.prov th { font-size:9.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-3); font-weight:750; }
+table.prov td.ok,table.prov td.est,table.prov td.jud { font-weight:750; white-space:nowrap; }
+table.prov td.ok{color:var(--good);} table.prov td.est{color:var(--primary);} table.prov td.jud{color:var(--ink-2);}
+table.w { border-collapse:collapse; font-size:12.5px; }
+table.w th, table.w td { padding:6px 12px; text-align:center; border-bottom:1px solid var(--line-soft); font-variant-numeric:tabular-nums; }
+table.w th { font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3); }
+table.w td:first-child, table.w th:first-child { text-align:left; }
+.gloss { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:var(--s2x) var(--s5x); }
+.gloss div { font-size:13px; color:var(--ink-2); }
+.gloss b { color:var(--ink); }
+
+/* ---------- MOTION (subtle, 300–400ms, power1.out ≈ cubic-bezier) ---------- */
+.rv { opacity:0; transform:translateY(12px); }
+.rv.in { opacity:1; transform:none; transition:opacity 350ms cubic-bezier(.25,.46,.45,.94), transform 350ms cubic-bezier(.25,.46,.45,.94); }
+
+@media (max-width:860px){
+  .app { grid-template-columns:1fr; }
+  .rail { position:static; height:auto; flex-direction:row; align-items:center; overflow-x:auto; padding:var(--s2x) var(--s3x); gap:var(--s3x); }
+  .rail .brand,.rail .railfoot,.rail .navlist .lbl { display:none; }
+  .rail .spacer { display:none; }
+  .navlist { flex-direction:row; gap:2px; }
+  .navlist button { min-height:44px; padding:0 11px; white-space:nowrap; }
+  .themebtn { margin:0; width:auto; padding:0 11px; }
+  .view { padding:var(--s4x) var(--s3x); }
+  .ctxbar { padding:var(--s3x); }
+  .bar { grid-template-columns:126px 1fr 30px; }
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;} .rv{opacity:1;transform:none;} }
+
+/* ============================================================
+   MOTION LAYER — GSAP-equivalent easings, native implementation
+   expo.out    cubic-bezier(.16,1,.3,1)
+   power1.out  cubic-bezier(.25,.46,.45,.94)
+   power2.out  cubic-bezier(.215,.61,.355,1)
+   back.out    cubic-bezier(.34,1.56,.64,1)
+   All gated on .anim-on (off under prefers-reduced-motion or user toggle).
+   ============================================================ */
+:root { --e-expo:cubic-bezier(.16,1,.3,1); --e-p1:cubic-bezier(.25,.46,.45,.94);
+        --e-p2:cubic-bezier(.215,.61,.355,1); --e-back:cubic-bezier(.34,1.56,.64,1); }
+
+/* scroll progress */
+.progress { position:fixed; top:0; left:0; height:2px; z-index:60;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  width:100%; transform:scaleX(0); transform-origin:0 50%; opacity:0; transition:opacity 300ms ease; }
+.anim-on .progress { opacity:1; }
+
+/* headline character reveal (short headlines only) */
+.vhead h1 .ch { display:inline-block; white-space:pre; }
+.anim-on .vhead h1 .ch { opacity:0; transform:translateY(14px) rotateX(-45deg);
+  animation:chIn 520ms var(--e-expo) forwards; animation-delay:var(--d,0ms); }
+@keyframes chIn { to { opacity:1; transform:none; } }
+
+/* view transition */
+.anim-on .view.on { animation:viewIn 420ms var(--e-p2) both; }
+@keyframes viewIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+/* panel reveal — replaces the old .rv transition with a staggered version */
+.anim-on .rv { will-change:opacity, transform; }
+.anim-on .rv.in { animation:rvIn 480ms var(--e-p2) both; animation-delay:var(--d,0ms); }
+@keyframes rvIn { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
+
+/* ---- MAP ---- */
+.coast { fill-opacity:0; }
+.anim-on .coast { stroke-dasharray:1; stroke-dashoffset:1;
+  animation:coastDraw 1500ms var(--e-expo) forwards, coastFill 800ms ease-out forwards;
+  animation-delay:var(--d,0ms), calc(var(--d,0ms) + 420ms); }
+html:not(.anim-on) .coast { fill-opacity:1; }
+@keyframes coastDraw { to { stroke-dashoffset:0; } }
+@keyframes coastFill { to { fill-opacity:1; } }
+
+.anim-on .district { opacity:0; transform-box:fill-box; transform-origin:center;
+  animation:dotPop 460ms var(--e-back) forwards; animation-delay:var(--d,0ms); }
+@keyframes dotPop { from { opacity:0; transform:scale(.3); } to { opacity:1; transform:scale(1); } }
+.district circle.dot { transition:r 200ms var(--e-back), stroke-width 160ms ease; }
+
+.ping { fill:none; stroke:var(--primary); transform-box:fill-box; transform-origin:center; opacity:0; }
+.anim-on .ping { animation:sonar 2600ms cubic-bezier(0,.55,.45,1) infinite; }
+@keyframes sonar { 0% { transform:scale(.5); opacity:.75; } 70% { opacity:0; } 100% { transform:scale(3.6); opacity:0; } }
+
+.anim-on .causeway { stroke-dasharray:6 5; animation:flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset:-22; } }
+
+.caustic { opacity:0; }
+.anim-on .caustic { animation:causticIn 1200ms ease-out 600ms forwards, drift var(--dur,26s) ease-in-out infinite alternate; }
+@keyframes causticIn { to { opacity:.5; } }
+@keyframes drift { from { transform:translate(0,0) scale(1); } to { transform:translate(26px,-18px) scale(1.14); } }
+
+/* ---- BARS / CHARTS ---- */
+.bar .fl { transform-origin:0 50%; }
+.anim-on .bar .fl { animation:grow 620ms var(--e-expo) both; animation-delay:var(--d,0ms); }
+@keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.drv .b i { transform-origin:0 50%; }
+.anim-on .drv .b i { animation:grow 560ms var(--e-expo) both; animation-delay:var(--d,0ms); }
+.anim-on .drv { animation:rvIn 420ms var(--e-back) both; animation-delay:var(--d,0ms); }
+
+.anim-on .cfb { transform-box:fill-box; transform-origin:var(--o,center bottom);
+  animation:barRise 560ms var(--e-p2) both; animation-delay:var(--d,0ms); }
+@keyframes barRise { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+
+.rank .b { transform-origin:0 50%; }
+.anim-on .rank .b { animation:grow 520ms var(--e-expo) both; animation-delay:var(--d,0ms); }
+.anim-on .rank { animation:rowIn 380ms var(--e-p1) both; animation-delay:var(--d,0ms); }
+@keyframes rowIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:none; } }
+
+/* ---- KPI ---- */
+.anim-on .kpi { animation:kpiIn 520ms var(--e-back) both; animation-delay:var(--d,0ms); }
+@keyframes kpiIn { from { opacity:0; transform:translateY(14px) scale(.94); } to { opacity:1; transform:none; } }
+.kpi { position:relative; overflow:hidden; transition:transform 220ms var(--e-p2), border-color 220ms ease; }
+.kpi:hover { transform:translateY(-3px); border-color:var(--ink-3); }
+/* cursor spotlight */
+.kpi::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%), var(--primary-wash), transparent 65%);
+  transition:opacity 260ms ease; }
+.kpi:hover::after { opacity:1; }
+.kpi .v { transition:color 200ms ease; }
+.kpi.flash .v { animation:flash 620ms var(--e-p1); }
+@keyframes flash { 0% { color:var(--primary); } 100% { color:inherit; } }
+
+/* ---- VERDICT ---- */
+.vpill { transition:transform 260ms var(--e-back); }
+.anim-on .vpill.pop { animation:pillPop 560ms var(--e-back); }
+@keyframes pillPop { 0% { transform:scale(.82); } 55% { transform:scale(1.07); } 100% { transform:scale(1); } }
+.vpill::before { content:""; position:absolute; inset:0; border-radius:inherit; opacity:0; }
+.anim-on .vpill.pop::before { animation:halo 900ms var(--e-expo); }
+@keyframes halo { from { box-shadow:0 0 0 0 currentColor; opacity:.5; } to { box-shadow:0 0 0 14px currentColor; opacity:0; } }
+.vpill { position:relative; }
+
+/* ---- MATRIX ---- */
+.anim-on .matrix .cell { animation:cellIn 420ms var(--e-p2) both; animation-delay:var(--d,0ms); }
+@keyframes cellIn { from { opacity:0; transform:scale(.62); } to { opacity:1; transform:scale(1); } }
+.matrix .cell:hover { transform:scale(1.13); z-index:2; position:relative; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+
+/* ---- SENSITIVITY ---- */
+.anim-on .sensCell { animation:cellIn 380ms var(--e-p2) both; animation-delay:var(--d,0ms); }
+
+/* ---- NAV / BUTTONS ---- */
+.navlist button { position:relative; }
+.navlist button::before { content:""; position:absolute; left:0; top:50%; width:3px; height:0; border-radius:2px;
+  background:var(--primary); transform:translateY(-50%); transition:height 280ms var(--e-back); }
+.navlist button[aria-current="page"]::before { height:60%; }
+.btn { position:relative; overflow:hidden; will-change:transform; }
+.btn .rip { position:absolute; border-radius:50%; background:rgba(255,255,255,.45);
+  transform:translate(-50%,-50%) scale(0); pointer-events:none; animation:rip 620ms var(--e-expo) forwards; }
+@keyframes rip { to { transform:translate(-50%,-50%) scale(1); opacity:0; } }
+.chips button, .cell, .navlist button, .kpi { transition-property:background,color,border-color,transform,box-shadow; }
+.brand .mark { position:relative; overflow:hidden; }
+.anim-on .brand .mark::after { content:""; position:absolute; inset:-60%;
+  background:conic-gradient(from 0deg, transparent 0 60%, rgba(255,255,255,.42) 75%, transparent 90%);
+  animation:sheen 5.5s linear infinite; }
+@keyframes sheen { to { transform:rotate(360deg); } }
+
+@media (prefers-reduced-motion:reduce){
+  .anim-on *, .anim-on *::before, .anim-on *::after { animation:none !important; }
+  .coast { fill-opacity:1 !important; stroke-dasharray:none !important; stroke-dashoffset:0 !important; }
+  .district { opacity:1 !important; }
+}
+
+</style>
+
+<div class="app">
+  <!-- ================= RAIL ================= -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-6h4v6"/></svg>
+      </div>
+      <div class="txt"><b>Feasibility Engine</b><span>Bahrain</span></div>
+    </div>
+
+    <nav class="navlist" aria-label="Sections">
+      <div class="lbl">Analyse</div>
+      <button data-view="v-explore" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.5 2.5V6L9 3.5m0 16.5l6-2.5M9 20V3.5m6 14l5.5 2.5V4L15 6.5m0 11V6.5m0 0L9 3.5"/></svg>
+        Explore sites</button>
+      <button data-view="v-model">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-3"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8 11h8M8 15h5"/></svg>
+        Underwrite</button>
+      <button data-view="v-compare">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Compare</button>
+      <div class="lbl" style="margin-top:var(--s3x)">Validate</div>
+      <button data-view="v-cases">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        Case studies</button>
+      <button data-view="v-method">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17h.01"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="9"/></svg>
+        Method &amp; data</button>
+    </nav>
+
+    <div class="spacer"></div>
+    <div>
+      <button class="themebtn" id="motionBtn" aria-label="Toggle animations" aria-pressed="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></svg>
+        <span id="motionLbl">Motion on</span>
+      </button>
+      <button class="themebtn" id="themeBtn" aria-label="Toggle colour theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v2m0 14v2M5.6 5.6l1.4 1.4m10 10l1.4 1.4M3 12h2m14 0h2M5.6 18.4L7 17m10-10l1.4-1.4"/><circle cx="12" cy="12" r="3.4"/></svg>
+        <span id="themeLbl">Light mode</span>
+      </button>
+      <div class="railfoot">Calibrated estimates for research. Not investment advice.</div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+    <div class="progress" id="progress"></div>
+    <div class="ctxbar">
+      <div class="cx"><label for="ctxArea">District</label><select id="ctxArea"></select></div>
+      <div class="cx"><label for="ctxUse">Use</label><select id="ctxUse"></select></div>
+      <div class="cx"><label for="ctxStrat">Strategy</label>
+        <select id="ctxStrat"><option value="hold">Build &amp; hold</option><option value="sell">Build &amp; sell</option></select></div>
+      <div class="grow"></div>
+      <div id="ctxVerdict"></div>
+    </div>
+
+    <!-- ---------- EXPLORE ---------- -->
+    <section class="view on" id="v-explore">
+      <div class="vhead">
+        <h1 class="disp">What should be built here?</h1>
+        <p>Seven observable drivers per district — catchment, income, access, amenity, employment, visitor pull and existing supply — scored into a suitability rating for five asset classes.</p>
+      </div>
+      <div class="g-explore">
+        <div class="panel mapwrap rv">
+          <div class="maptools">
+            <label for="lensSel">Map lens</label>
+            <select id="lensSel">
+              <option value="">Districts</option>
+              <option value="residential">Residential score</option>
+              <option value="retail">Retail score</option>
+              <option value="office">Office score</option>
+              <option value="hotel">Hotel score</option>
+              <option value="industrial">Industrial score</option>
+            </select>
+            <div class="legend" id="legend"><span>low</span>
+              <i style="background:var(--seq1)"></i><i style="background:var(--seq2)"></i><i style="background:var(--seq3)"></i><i style="background:var(--seq4)"></i><i style="background:var(--seq5)"></i>
+              <span>high</span></div>
+          </div>
+          <div id="mapholder"></div>
+          <div class="tip" id="mapTip"></div>
+          <div class="chipwrap">
+            <div class="chipnote"><b>15 finer-grained investment districts</b> — Manama micro-markets, the villa belt, the new islands — render as small dots to keep the map readable. Select one here:</div>
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="mapcap">Coastline: © OpenStreetMap contributors via geoBoundaries (ODbL), 2017 vintage. Equirectangular, ≈1:210,000. Labels follow the standard national map — principal towns only. Reclamation postdates the boundary, so Reef Island, Bahrain Bay, Amwaj and Durrat show at their nearest mapped shore.</div>
+        </div>
+
+        <div class="rv">
+          <div class="scorehead"><h2 class="disp" id="aName"></h2><span class="zone" id="aZone"></span></div>
+          <p class="blurb" id="aBlurb"></p>
+          <div class="panel" style="margin-bottom:var(--s4x)">
+            <div class="phead"><h3>Use suitability</h3><span class="sub">0–100</span></div>
+            <div class="pbody"><div class="bars" id="bars"></div></div>
+          </div>
+          <div class="panel" style="margin-bottom:var(--s4x)">
+            <div class="phead"><h3>Location drivers</h3></div>
+            <div class="pbody"><div class="drivers" id="drivers"></div></div>
+          </div>
+          <div class="callout" id="callout"></div>
+          <button class="btn" id="goModel" style="margin-top:var(--s4x)">
+            Underwrite this site
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- UNDERWRITE ---------- -->
+    <section class="view" id="v-model">
+      <div class="vhead">
+        <h1 class="disp">Would it pay?</h1>
+        <p>A full development pro-forma: total cost, income, yield on cost against the exit yield, break-even occupancy, the maximum defensible land bid, and a ten-year levered return.</p>
+      </div>
+      <div class="g-model">
+        <div class="panel inputs rv">
+          <div class="grp">
+            <h3>Site &amp; programme</h3>
+            <div class="f"><label>Plot size <span class="u">m²</span></label><input type="number" id="inPlot" value="12000" step="500" min="500"></div>
+            <div class="f"><label>FAR <span class="u">floor area ÷ land area</span></label><input type="number" id="inFar" value="1.2" step="0.1" min="0.2"></div>
+            <div class="f"><label>Efficiency <span class="u">% usable of built</span></label><input type="number" id="inEff" value="82" step="1" min="40" max="100"></div>
+          </div>
+          <div class="grp">
+            <h3>Costs</h3>
+            <div class="f"><label>Land price <span class="u">BD / ft²</span></label><input type="number" id="inLand" value="25" step="1" min="1"></div>
+            <div class="f"><label>Construction <span class="u">BD / m² built</span></label><input type="number" id="inBuild" value="305" step="10" min="50"></div>
+            <div class="f"><label>Design &amp; fees <span class="u">% of build</span></label><input type="number" id="inSoft" value="12" step="1" min="0"></div>
+            <div class="f"><label>Contingency <span class="u">% of build</span></label><input type="number" id="inCont" value="7.5" step="0.5" min="0"></div>
+          </div>
+          <div class="grp">
+            <h3>Financing</h3>
+            <div class="f"><label>Loan <span class="u">% of cost</span></label><input type="number" id="inLtc" value="60" step="5" min="0" max="85"></div>
+            <div class="f"><label>Interest <span class="u">% per year</span></label><input type="number" id="inRate" value="7.0" step="0.25" min="0"></div>
+            <div class="f"><label>Build time <span class="u">months</span></label><input type="number" id="inConMo" value="24" step="3" min="6"></div>
+            <div class="f"><label>Lease-up / sell-out <span class="u">months</span></label><input type="number" id="inLeaseMo" value="12" step="3" min="0"></div>
+          </div>
+          <div class="grp">
+            <h3>Revenue &amp; exit</h3>
+            <div class="f" id="fRent"><label>Rent <span class="u">BD / m² / month</span></label><input type="number" id="inRent" value="4.5" step="0.1" min="0.5"></div>
+            <div class="f" id="fSale"><label>Sale price <span class="u">BD / m² sellable</span></label><input type="number" id="inSale" value="930" step="10" min="100"></div>
+            <div class="f" id="fOcc"><label>Occupancy <span class="u">% when stabilised</span></label><input type="number" id="inOcc" value="92" step="1" min="30" max="100"></div>
+            <div class="f" id="fOpex"><label>Running costs <span class="u">% of income</span></label><input type="number" id="inOpex" value="18" step="1" min="5" max="80"></div>
+            <div class="f" id="fGrow"><label>Rent growth <span class="u">% per year</span></label><input type="number" id="inGrow" value="2.0" step="0.5"></div>
+            <div class="f" id="fCap"><label>Exit yield <span class="u">% cap rate</span></label><input type="number" id="inCap" value="7.0" step="0.25" min="4" max="14"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel rv" style="margin-bottom:var(--s4x)">
+            <div class="pbody" style="display:flex;gap:var(--s4x);align-items:flex-start;flex-wrap:wrap">
+              <div id="bigVerdict"></div>
+              <div style="flex:1;min-width:250px;font-size:13.5px;color:var(--ink-2)" id="verdictWhy"></div>
+            </div>
+          </div>
+          <div class="kpis rv" id="kpis"></div>
+          <div class="g-2">
+            <div class="panel rv" id="cfPanel">
+              <div class="phead"><h3>Equity cash flow</h3><span class="sub">levered · build → lease-up → hold → exit</span></div>
+              <div class="pbody"><div id="cfChart"></div>
+                <div class="tip" id="cfTip"></div>
+                <details class="tv"><summary>View as table</summary><div id="cfTable"></div></details>
+              </div>
+            </div>
+            <div class="panel rv">
+              <div class="phead"><h3>Total development cost</h3><span class="sub">BD, all-in</span></div>
+              <div class="pbody"><div class="rows" id="tdcRows"></div></div>
+            </div>
+          </div>
+          <div class="g-2" style="margin-top:var(--s4x)">
+            <div class="panel rv">
+              <div class="phead"><h3>Return sensitivity</h3><span class="sub">outlined = your assumptions</span></div>
+              <div class="pbody scrollx"><div id="sens"></div></div>
+            </div>
+            <div class="panel rv">
+              <div class="phead"><h3 id="rankTitle">District ranking</h3></div>
+              <div class="pbody"><p class="sub" id="rankSub" style="margin:0 0 var(--s3x);font-size:11.5px;color:var(--ink-3)"></p><div id="rank"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- COMPARE ---------- -->
+    <section class="view" id="v-compare">
+      <div class="vhead">
+        <h1 class="disp">Every district against every use</h1>
+        <p>All 31 districts underwritten across all 5 asset classes at their calibrated defaults — 155 pro-formas, recomputed live. Colour shows how far each clears its hurdle. Click any cell to load it into the model.</p>
+      </div>
+      <div class="panel rv">
+        <div class="phead">
+          <h3>Feasibility matrix</h3>
+          <span class="sub" id="matrixSub"></span>
+        </div>
+        <div class="pbody">
+          <div class="scrollx"><table class="matrix" id="matrix"></table></div>
+          <div class="mkey" id="mkey"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CASES ---------- -->
+    <section class="view" id="v-cases">
+      <div class="vhead">
+        <h1 class="disp">Back-testing the framework</h1>
+        <p>Six real Bahraini developments, reconstructed with the information plausibly available <em>before</em> ground-breaking, run through this engine's logic and compared with what actually happened. The point is not that the model is always right — it is to see which kinds of decision it gets right, and where judgment beats the formula.</p>
+      </div>
+      <div class="cases" id="cases"></div>
+    </section>
+
+    <!-- ---------- METHOD ---------- -->
+    <section class="view" id="v-method">
+      <div class="vhead"><h1 class="disp">Method &amp; data</h1></div>
+      <div class="prose rv">
+        <h2 class="disp">How the location score works</h2>
+        <p>Every district carries seven observable drivers, each scored 0–100: <b>catchment</b> (residents within ~10 minutes), <b>income</b>, <b>access</b> (highway and causeway connectivity), <b>amenity</b> (schools, malls, restaurants, waterfront), <b>employment</b> (proximity to job cores — central Manama, Seef, the industrial belt), <b>visitor pull</b> (tourism and Saudi weekend traffic), and <b>supply pressure</b> (how saturated the district already is in that asset class — the driver most models ignore, and the one that sank the most real projects).</p>
+        <p>A use-suitability score is a weighted blend. The weights are the model's opinion, stated openly so you can disagree with them:</p>
+        <div class="scrollx"><table class="w" id="weights"></table></div>
+        <p>Supply pressure always enters inverted — a crowded district is penalised. 70+ reads as excellent, 55–69 strong, 40–54 moderate, below 40 weak.</p>
+
+        <h2 class="disp">How the finance layer works</h2>
+        <ul>
+          <li><b>Total development cost</b> = land + construction + design fees + contingency + interest during construction (drawn debt × rate × build period × 55% average draw). Default build cost scales with FAR — a tower at FAR 6 defaults to roughly 1.5× the low-rise rate.</li>
+          <li><b>Yield on cost</b> = stabilised net income ÷ total cost. Compared against the exit yield: build at a higher yield than buyers demand and you have created value.</li>
+          <li><b>Break-even occupancy</b> = debt service ÷ net potential income. Above ~85% is fragile.</li>
+          <li><b>Maximum land bid</b> inverts the model: the land price at which the project just clears its hurdle (+150 bps of yield spread to hold, 18% margin to sell). If asking prices sit above it, the landowner captures the entire development profit and walking away is correct.</li>
+          <li><b>Hold vs sell.</b> Bahrain trades at high net yields — capital is scarce, so standing buildings are cheap relative to their rent. Build-to-hold therefore rarely clears the value-creation bar, while end-user sale prices capitalise the same space far lower. Bahrain is structurally a <em>merchant-build</em> market, and residential defaults to build &amp; sell.</li>
+          <li><b>Ten-year levered return</b>: equity drawn through construction, income net of interest-only debt service through the hold, sale at the exit yield on year-11 income less 2% costs and loan repayment. Solved by bisection.</li>
+          <li><b>Verdict rule</b>: yield on cost ≥ 150 bps above the exit yield → <b>develop</b>; 50–150 bps → <b>marginal</b>; below → <b>do not develop</b>. A weak location score (&lt;50) or break-even occupancy above 85% caps the verdict at marginal.</li>
+        </ul>
+
+        <h2 class="disp">Plain-English glossary</h2>
+        <div class="gloss">
+          <div><b>Yield on cost</b> — annual income a finished building earns, divided by what it cost to build.</div>
+          <div><b>Cap rate / exit yield</b> — the yield a buyer accepts for a standing building.</div>
+          <div><b>Net operating income</b> — rent collected, minus running costs, before loan payments.</div>
+          <div><b>Break-even occupancy</b> — how full the building must be just to cover the loan.</div>
+          <div><b>DSCR</b> — income divided by loan payments. Banks typically want 1.25× or better.</div>
+          <div><b>IRR</b> — annualised return on the cash you actually put in, accounting for timing.</div>
+          <div><b>FAR</b> — floor area permitted per unit of land. FAR 2 on 10,000 m² means 20,000 m² of building.</div>
+          <div><b>GFA</b> — total floor area built, including cores and walls; usable area is what you can rent.</div>
+          <div><b>Residual land value</b> — the most you can pay for land and still hit target return.</div>
+          <div><b>Merchant build</b> — building in order to sell the finished units, not to hold and rent them.</div>
+        </div>
+
+        <h2 class="disp">The map</h2>
+        <p>Rendered from real coastline geometry — geoBoundaries ADM0 for Bahrain (OpenStreetMap, ODbL), simplified to roughly 3,700 points and projected equirectangularly with latitude-corrected aspect. All 31 district markers sit at coordinates verified against OSM place nodes. Following standard national maps, only principal towns are labelled; finer investment districts render as small dots. Labels place themselves with a collision-avoiding algorithm. The Hawar Islands (~40 km southeast) are outside the frame. Reclamation continually redraws this shoreline — roughly a tenth of Bahrain's land area did not exist forty years ago, which is itself a fact about this market.</p>
+
+        <h2 class="disp">Where every number comes from</h2>
+        <p><b>Read this before quoting any figure.</b> This project mixes two very different kinds of input, and the difference matters more than any output the model produces. The <em>geography</em> is measured data. The <em>market assumptions</em> are calibrated estimates — informed judgment about plausible ranges, not surveyed figures, and not drawn from a live feed or a paid data subscription.</p>
+        <div class="scrollx"><table class="prov">
+          <tr><th>Input</th><th>Where it comes from</th><th>Status</th><th>How to replace it with real data</th></tr>
+          <tr><td>Coastline geometry</td><td>geoBoundaries ADM0 (OpenStreetMap, ODbL), 2017 vintage</td><td class="ok">Measured</td><td>Already real. Refresh from OSM for post-2017 reclamation.</td></tr>
+          <tr><td>District coordinates</td><td>OpenStreetMap place nodes via the Overpass API</td><td class="ok">Measured</td><td>Already real; 31 of 31 verified.</td></tr>
+          <tr><td>Driver scores</td><td><b>Estimates.</b> Reasoned from population distribution, road network, and where amenities and job centres are</td><td class="est">Estimated</td><td>Rebuild from census population &amp; income by block, a POI extract, and drive-time isochrones.</td></tr>
+          <tr><td>Supply pressure</td><td><b>Estimates</b> of how saturated each district already is</td><td class="est">Estimated</td><td>Count completed and under-construction units per district from RERA project registrations.</td></tr>
+          <tr><td>Land prices</td><td><b>Estimates</b> of 2024–25 mid-points</td><td class="est">Estimated</td><td>SLRB transaction records, or a scrape of listing-portal asking prices.</td></tr>
+          <tr><td>Rents &amp; sale prices</td><td><b>Estimates</b> of district mid-points by asset class</td><td class="est">Estimated</td><td>Listing-portal medians by district and unit type, or agency market reports.</td></tr>
+          <tr><td>Construction costs</td><td><b>Estimates</b>, scaled by FAR for tower premium</td><td class="est">Estimated</td><td>Contractor quotes, or a published GCC build-cost handbook.</td></tr>
+          <tr><td>Yields &amp; financing</td><td><b>Estimates</b> of prevailing yields and local lending terms</td><td class="est">Estimated</td><td>Bank term sheets for the debt; broker valuation evidence for the yields.</td></tr>
+          <tr><td>Weights &amp; verdict rules</td><td><b>Modelling choices</b>, stated openly above</td><td class="jud">Judgment</td><td>Not replaceable by data. Fit by regression once you have enough real outcomes.</td></tr>
+          <tr><td>Case-study outcomes</td><td>Publicly reported project history, recalled rather than re-sourced</td><td class="est">Verify</td><td>Cite contemporaneous press, annual reports and RERA filings before publishing.</td></tr>
+        </table></div>
+        <p>So the <b>structure</b> is the contribution — what drives which use, how yield on cost compares to an exit yield, why residual land value is the real decision variable — and it holds regardless of the input values. The <b>specific numbers</b> are plausible placeholders that make the machine runnable. Swap in one district's real figures and the framework will tell you something genuine about that district; treat the shipped defaults as an appraisal and you will be wrong.</p>
+
+        <h2 class="disp">Known limitations</h2>
+        <ul>
+          <li>The model scores <em>existing</em> demand. Projects that create their own catchment (Amwaj in 2003, Diyar today) will always score too low ex-ante — the framework's structural blind spot, shown in case study 5.</li>
+          <li>Supply pressure is a snapshot. Juffair flips from develop to do-not-develop in five years; timing is a first-class input, not a footnote.</li>
+          <li>Hotels are simplified to room revenue per usable m²; a real hotel model needs rate seasonality (Saudi weekends, F1 week) and operator terms.</li>
+          <li>No zoning engine — FAR defaults approximate typical entitlements, but the SLRB zoning map is the authority.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= GEOGRAPHY ================= */
+/* Real coastlines: © OpenStreetMap contributors, via geoBoundaries (ODbL), RDP-simplified (~130 m).
+   Equirectangular projection, latitude-corrected aspect. Hawar Islands (~40 km SE) omitted. */
+const LON0 = 50.355, LAT1 = 26.345, PXLAT = 1160, PXLON = PXLAT * Math.cos(26.05 * Math.PI/180);
+const PX = (lon, lat) => [ +(20 + (lon - LON0) * PXLON).toFixed(1), +(16 + (LAT1 - lat) * PXLAT).toFixed(1) ];
+const MAPW = 460, MAPH = 696;
+const COAST_POLYS = [[[50.6192,26.1866],[50.6109,26.1863],[50.5976,26.1741],[50.5997,26.1721],[50.5977,26.1698],[50.6032,26.1642],[50.6025,26.159],[50.6045,26.1545],[50.6075,26.1555],[50.6087,26.1548],[50.6076,26.1532],[50.6164,26.1487],[50.6173,26.1501],[50.6161,26.1416],[50.6295,26.1186],[50.6306,26.1108],[50.6319,26.1124],[50.6342,26.1096],[50.6382,26.1088],[50.6379,26.1114],[50.6324,26.1113],[50.6361,26.1124],[50.6338,26.1124],[50.6343,26.1142],[50.6382,26.1135],[50.636,26.1138],[50.6383,26.1141],[50.6366,26.1156],[50.6384,26.1169],[50.637,26.1162],[50.6381,26.1179],[50.6341,26.1211],[50.6355,26.1225],[50.6316,26.1238],[50.6312,26.13],[50.6339,26.1304],[50.631,26.131],[50.6338,26.1318],[50.63,26.1331],[50.6299,26.1368],[50.6385,26.1427],[50.6406,26.1389],[50.6498,26.1431],[50.6452,26.1508],[50.6528,26.1542],[50.6681,26.155],[50.6716,26.1573],[50.6685,26.1588],[50.6619,26.1554],[50.66,26.1583],[50.6635,26.1603],[50.662,26.1605],[50.6508,26.155],[50.6621,26.1615],[50.6283,26.1448],[50.6248,26.154],[50.6293,26.1552],[50.6275,26.159],[50.6291,26.1588],[50.6276,26.1601],[50.6295,26.1654],[50.6239,26.1741],[50.6289,26.1737],[50.632,26.1775],[50.6279,26.1775],[50.6279,26.18],[50.6211,26.1776],[50.6253,26.1809],[50.6253,26.1834],[50.6267,26.183],[50.6238,26.1844],[50.6236,26.1867]],[[50.5898,26.1935],[50.5882,26.1935],[50.5881,26.1909],[50.5898,26.1839],[50.5855,26.1882],[50.5868,26.1918],[50.5843,26.1912],[50.5825,26.1892],[50.586,26.187],[50.584,26.1883],[50.5811,26.1863],[50.5792,26.1774],[50.5813,26.1763],[50.5879,26.1796],[50.5952,26.1767],[50.5901,26.1872]],[[50.4,26.1975],[50.3972,26.1961],[50.3977,26.1938],[50.4056,26.1911],[50.406,26.1746],[50.3983,26.181],[50.3727,26.1863],[50.3975,26.1808],[50.4055,26.1732],[50.4041,26.1723],[50.3985,26.1766],[50.3956,26.1719],[50.3818,26.179],[50.3728,26.1814],[50.3971,26.1709],[50.3944,26.1693],[50.3945,26.1669],[50.3819,26.1613],[50.3811,26.1596],[50.3841,26.1611],[50.378,26.1537],[50.3788,26.1451],[50.3828,26.1415],[50.3815,26.1343],[50.3862,26.131],[50.3844,26.1238],[50.3982,26.1213],[50.4036,26.124],[50.4101,26.124],[50.411,26.122],[50.411,26.1241],[50.414,26.124],[50.424,26.1199],[50.4217,26.1268],[50.4246,26.1349],[50.4186,26.1362],[50.4176,26.1559],[50.4217,26.1645],[50.4204,26.1678],[50.4242,26.1688],[50.4203,26.1682],[50.4187,26.173],[50.4062,26.1735],[50.4075,26.1777],[50.4061,26.1889],[50.4094,26.1916],[50.412,26.1905],[50.4121,26.193],[50.4103,26.1934],[50.4121,26.1937]],[[50.5837,26.2569],[50.5817,26.259],[50.5769,26.2569],[50.5758,26.258],[50.5771,26.2587],[50.5727,26.2544],[50.5749,26.2548],[50.575,26.2522],[50.5799,26.2486],[50.5845,26.2498],[50.5856,26.2486],[50.5838,26.2437],[50.5776,26.2401],[50.5695,26.239],[50.5701,26.2357],[50.5634,26.2333],[50.5612,26.2342],[50.5605,26.2414],[50.5565,26.2448],[50.5551,26.2445],[50.5559,26.2425],[50.5571,26.2432],[50.5558,26.2416],[50.5534,26.2414],[50.5547,26.2441],[50.5534,26.2451],[50.5555,26.2461],[50.5515,26.2506],[50.5507,26.2413],[50.5455,26.2415],[50.5495,26.2439],[50.5481,26.2474],[50.5478,26.2445],[50.5444,26.2452],[50.5462,26.2475],[50.5444,26.2467],[50.5438,26.2427],[50.5398,26.2446],[50.5401,26.2482],[50.5358,26.2463],[50.5367,26.2484],[50.5337,26.2482],[50.5324,26.2501],[50.5352,26.2454],[50.5276,26.2422],[50.5217,26.2346],[50.5193,26.2373],[50.5183,26.2355],[50.5094,26.2359],[50.5136,26.2389],[50.5093,26.2359],[50.4863,26.2354],[50.4706,26.2325],[50.4723,26.2347],[50.46,26.2292],[50.4611,26.2262],[50.4552,26.222],[50.4534,26.2246],[50.4577,26.2298],[50.4716,26.236],[50.4755,26.2418],[50.4561,26.2354],[50.4585,26.2304],[50.4552,26.2351],[50.4421,26.2282],[50.4397,26.2287],[50.4378,26.2169],[50.4405,26.2165],[50.4511,26.225],[50.4549,26.2218],[50.4516,26.2188],[50.4509,26.2208],[50.4473,26.2195],[50.4448,26.2152],[50.4405,26.2142],[50.4453,26.2144],[50.4465,26.2053],[50.4492,26.2056],[50.4474,26.2048],[50.4497,26.2015],[50.4534,26.2029],[50.4551,26.2009],[50.4553,26.1969],[50.4534,26.1966],[50.4528,26.194],[50.454,26.1808],[50.4511,26.181],[50.4503,26.179],[50.452,26.1779],[50.4478,26.1724],[50.4349,26.1722],[50.4498,26.172],[50.4331,26.1697],[50.4507,26.1716],[50.4491,26.171],[50.4503,26.1697],[50.449,26.1677],[50.4458,26.1675],[50.4476,26.166],[50.4449,26.1656],[50.4473,26.1652],[50.4465,26.1603],[50.4487,26.1602],[50.4515,26.1494],[50.447,26.1464],[50.4518,26.148],[50.4539,26.1422],[50.4471,26.1381],[50.448,26.1339],[50.4533,26.1373],[50.4547,26.1342],[50.457,26.1355],[50.4536,26.1323],[50.4578,26.1335],[50.4586,26.1314],[50.4573,26.1332],[50.4538,26.1322],[50.4544,26.1302],[50.4586,26.131],[50.457,26.1307],[50.4587,26.1284],[50.4573,26.1278],[50.4601,26.1257],[50.4581,26.1251],[50.4601,26.1253],[50.463,26.1208],[50.4629,26.1175],[50.4641,26.1179],[50.4626,26.1173],[50.4657,26.1112],[50.4689,26.1114],[50.4664,26.1097],[50.4709,26.1081],[50.4694,26.1068],[50.4717,26.1059],[50.4721,26.1034],[50.4738,26.1052],[50.4749,26.1035],[50.4728,26.1023],[50.4754,26.1029],[50.4739,26.1015],[50.4756,26.1017],[50.4749,26.0993],[50.4779,26.0984],[50.4803,26.0849],[50.4772,26.0829],[50.4798,26.0835],[50.4782,26.0815],[50.4801,26.0822],[50.4805,26.0798],[50.4787,26.0793],[50.4806,26.0797],[50.482,26.0774],[50.4811,26.0743],[50.4782,26.0748],[50.481,26.0743],[50.4789,26.0688],[50.4805,26.0689],[50.4806,26.0665],[50.4785,26.0666],[50.4805,26.0662],[50.4795,26.0626],[50.4836,26.0574],[50.4823,26.049],[50.4855,26.0464],[50.4843,26.0396],[50.4814,26.0388],[50.4832,26.0376],[50.4771,26.0262],[50.4713,26.0197],[50.4727,26.0175],[50.4708,26.0153],[50.4725,26.0157],[50.4734,26.011],[50.4715,26.0035],[50.4664,25.9974],[50.4639,25.9971],[50.466,25.9967],[50.4653,25.9951],[50.4576,25.9867],[50.4559,25.9812],[50.453,25.9803],[50.4549,25.9787],[50.4536,25.9746],[50.457,25.9679],[50.4565,25.9646],[50.4541,25.9642],[50.4565,25.9645],[50.4625,25.945],[50.4647,25.9453],[50.4675,25.9393],[50.4746,25.9333],[50.4885,25.927],[50.5162,25.8992],[50.5212,25.89],[50.5134,25.9042],[50.516,25.9056],[50.5207,25.8996],[50.5283,25.8818],[50.5449,25.8597],[50.5487,25.8521],[50.5535,25.8234],[50.5686,25.7915],[50.5652,25.8026],[50.5682,25.8096],[50.5816,25.8219],[50.591,25.8184],[50.5894,25.8217],[50.5921,25.8205],[50.5923,25.8268],[50.59,25.822],[50.5862,25.8225],[50.5835,25.825],[50.5838,25.8285],[50.5875,25.8305],[50.5838,25.8257],[50.5858,25.8232],[50.5899,25.8233],[50.5888,25.8267],[50.5913,25.8282],[50.5873,25.83],[50.5901,25.8301],[50.589,25.8367],[50.591,25.8368],[50.5928,25.8325],[50.5971,25.829],[50.5983,25.8304],[50.5966,25.8306],[50.5941,25.8357],[50.5945,25.8432],[50.5976,25.8431],[50.5984,25.8456],[50.6018,25.8472],[50.6067,25.8468],[50.607,25.8485],[50.6034,25.8492],[50.5936,25.8479],[50.5983,25.8506],[50.5952,25.8523],[50.5978,25.8518],[50.5997,25.8539],[50.6035,25.8519],[50.6052,25.8546],[50.6078,25.8546],[50.6046,25.858],[50.6058,25.8615],[50.6037,25.8643],[50.6042,25.8673],[50.6065,25.8693],[50.6042,25.8644],[50.6085,25.8607],[50.6127,25.8618],[50.6105,25.8639],[50.6075,25.8618],[50.6062,25.8639],[50.6083,25.8677],[50.6111,25.868],[50.6118,25.8642],[50.6149,25.8655],[50.6124,25.8682],[50.6069,25.869],[50.6048,25.878],[50.6063,25.8791],[50.6057,25.8866],[50.6084,25.9059],[50.6105,25.9072],[50.6096,25.9092],[50.6111,25.9117],[50.6173,25.9119],[50.6054,25.9121],[50.6068,25.9123],[50.6059,25.914],[50.6086,25.9172],[50.6142,25.9352],[50.6114,25.9388],[50.6121,25.9471],[50.6146,25.948],[50.6128,25.949],[50.6223,25.9507],[50.6143,25.9507],[50.6155,25.9543],[50.6141,25.9552],[50.615,25.958],[50.6131,25.958],[50.613,25.9704],[50.6197,25.9709],[50.6143,25.973],[50.6179,25.9767],[50.6164,25.9806],[50.6182,25.9917],[50.6214,25.9917],[50.6189,25.9919],[50.6184,25.9939],[50.6206,25.9986],[50.6203,26.0049],[50.6234,26.0055],[50.624,26.0084],[50.6221,26.01],[50.6281,26.0087],[50.6291,26.0134],[50.625,26.0147],[50.6247,26.023],[50.625,26.025],[50.6297,26.0251],[50.6285,26.0299],[50.6312,26.0307],[50.6313,26.0329],[50.6261,26.0321],[50.6322,26.0395],[50.6292,26.0429],[50.6275,26.0415],[50.6211,26.0456],[50.6185,26.0606],[50.6204,26.0693],[50.625,26.0702],[50.6224,26.0767],[50.6294,26.0767],[50.6293,26.0923],[50.6189,26.0936],[50.6195,26.0955],[50.6293,26.0955],[50.6291,26.0993],[50.6176,26.0992],[50.6175,26.1009],[50.624,26.1084],[50.6308,26.1051],[50.6262,26.1081],[50.6303,26.1099],[50.6263,26.1101],[50.6294,26.1109],[50.6275,26.1143],[50.6303,26.1107],[50.6287,26.1165],[50.6267,26.1155],[50.6231,26.121],[50.6251,26.1219],[50.6229,26.1211],[50.619,26.1267],[50.6174,26.1346],[50.6145,26.1384],[50.6152,26.1448],[50.6107,26.149],[50.6024,26.1476],[50.6024,26.1515],[50.5991,26.1515],[50.5985,26.1493],[50.5975,26.1515],[50.5953,26.151],[50.594,26.1568],[50.59,26.1608],[50.5783,26.1666],[50.5793,26.1687],[50.5759,26.1725],[50.5662,26.1794],[50.5651,26.1861],[50.5675,26.1867],[50.564,26.1898],[50.5668,26.1908],[50.5653,26.1962],[50.5609,26.1954],[50.5646,26.1973],[50.5617,26.198],[50.5631,26.2009],[50.5672,26.1998],[50.5675,26.2028],[50.5685,26.1998],[50.5724,26.2],[50.5707,26.2017],[50.5838,26.201],[50.5895,26.1976],[50.5897,26.1948],[50.5955,26.1945],[50.6045,26.1989],[50.6071,26.1967],[50.6046,26.1991],[50.6077,26.2006],[50.6109,26.1993],[50.6123,26.2012],[50.6134,26.1983],[50.6144,26.2009],[50.6217,26.197],[50.6145,26.2011],[50.6233,26.2091],[50.6226,26.2142],[50.6262,26.2177],[50.6228,26.2157],[50.6157,26.2184],[50.6151,26.2168],[50.6153,26.2235],[50.6113,26.222],[50.6113,26.224],[50.6153,26.2259],[50.6111,26.227],[50.6072,26.2254],[50.605,26.2213],[50.599,26.2233],[50.607,26.2243],[50.6072,26.2257],[50.6043,26.2251],[50.6055,26.2271],[50.6037,26.2288],[50.6014,26.2277],[50.5999,26.2297],[50.5997,26.2333],[50.6025,26.2335],[50.6022,26.232],[50.6036,26.2336],[50.6025,26.2352],[50.6025,26.2336],[50.5997,26.2334],[50.5984,26.2372],[50.6026,26.2408],[50.5979,26.2393],[50.6003,26.2405],[50.598,26.2438],[50.6009,26.2449],[50.6027,26.2435],[50.6021,26.2455],[50.6041,26.2466],[50.6031,26.248],[50.5965,26.2452],[50.5931,26.2459],[50.5935,26.2523],[50.5913,26.2497],[50.5878,26.2493]],[[50.4991,26.2586],[50.498,26.2628],[50.487,26.2595],[50.4869,26.2494],[50.4997,26.2548],[50.5024,26.2476],[50.5063,26.2486],[50.5028,26.2481],[50.5001,26.2549],[50.5017,26.2566]],[[50.4821,26.262],[50.4838,26.2635],[50.4828,26.2654],[50.4752,26.261],[50.4721,26.2627],[50.4673,26.2601],[50.4652,26.2565],[50.4664,26.2542],[50.4705,26.254],[50.4714,26.2525],[50.4698,26.2511],[50.4589,26.2503],[50.4542,26.2486],[50.4551,26.2466],[50.4511,26.2467],[50.4451,26.2437],[50.4404,26.2362],[50.4424,26.2324],[50.4439,26.2309],[50.455,26.2355],[50.4519,26.2461],[50.4544,26.241],[50.4637,26.2437],[50.467,26.2429],[50.4698,26.2443],[50.4719,26.2486],[50.4733,26.2471],[50.4797,26.251],[50.482,26.256],[50.4809,26.2571],[50.4781,26.2541],[50.4767,26.2565]],[[50.647,26.3314],[50.6466,26.3281],[50.651,26.3291],[50.6524,26.3267],[50.6465,26.3275],[50.6441,26.3241],[50.6374,26.3229],[50.6387,26.3227],[50.6366,26.3193],[50.6396,26.3227],[50.641,26.3206],[50.6396,26.3184],[50.6434,26.3179],[50.6453,26.3216],[50.6445,26.3181],[50.6477,26.3162],[50.6464,26.3149],[50.6424,26.3162],[50.6354,26.3144],[50.6362,26.3192],[50.6282,26.3236],[50.6322,26.3298],[50.6233,26.3214],[50.6276,26.3195],[50.6288,26.3167],[50.622,26.3198],[50.6145,26.3103],[50.6412,26.2947],[50.6367,26.2909],[50.6382,26.2899],[50.6368,26.2875],[50.6264,26.2884],[50.6264,26.2907],[50.6255,26.2882],[50.6229,26.2919],[50.6237,26.2951],[50.6214,26.2951],[50.6214,26.2926],[50.6251,26.2884],[50.6219,26.288],[50.6228,26.2903],[50.62,26.2915],[50.6192,26.294],[50.6177,26.2918],[50.6206,26.2904],[50.6159,26.2889],[50.6213,26.2894],[50.6218,26.2879],[50.6173,26.2869],[50.6172,26.2825],[50.6119,26.2834],[50.6129,26.2811],[50.6103,26.2798],[50.6019,26.2824],[50.6005,26.2852],[50.5987,26.2831],[50.5947,26.2836],[50.59,26.2897],[50.5899,26.2923],[50.5914,26.2924],[50.5881,26.2937],[50.5854,26.2922],[50.5853,26.2936],[50.5814,26.2935],[50.5827,26.2946],[50.5768,26.2948],[50.5766,26.2913],[50.5814,26.2893],[50.5766,26.284],[50.585,26.2814],[50.5911,26.2749],[50.5928,26.2657],[50.5874,26.2633],[50.5862,26.2657],[50.5901,26.2583],[50.5942,26.2544],[50.5983,26.2596],[50.6027,26.2588],[50.6039,26.2491],[50.6123,26.2413],[50.6185,26.2435],[50.6181,26.2412],[50.6196,26.2468],[50.6218,26.246],[50.6204,26.2425],[50.622,26.2462],[50.6207,26.2499],[50.6245,26.2579],[50.6224,26.2592],[50.623,26.2639],[50.6337,26.2621],[50.6246,26.2586],[50.6245,26.2533],[50.6287,26.2487],[50.6266,26.2469],[50.6272,26.2447],[50.634,26.2433],[50.6335,26.2391],[50.6352,26.2367],[50.6366,26.2413],[50.6402,26.2442],[50.6352,26.2418],[50.6342,26.244],[50.6419,26.2474],[50.6424,26.242],[50.6443,26.2421],[50.6447,26.2454],[50.6481,26.244],[50.648,26.2421],[50.6442,26.2419],[50.6469,26.2404],[50.6442,26.2403],[50.6443,26.2386],[50.648,26.2386],[50.6484,26.2342],[50.6505,26.2341],[50.6418,26.2334],[50.6448,26.2327],[50.6418,26.2291],[50.6444,26.2299],[50.6449,26.226],[50.6466,26.2256],[50.6304,26.2256],[50.6281,26.2207],[50.6372,26.2248],[50.6526,26.2248],[50.6533,26.2225],[50.6551,26.2226],[50.6555,26.2178],[50.6528,26.2197],[50.6504,26.2184],[50.6569,26.2089],[50.6579,26.2021],[50.6605,26.2022],[50.6622,26.1977],[50.6614,26.1938],[50.6655,26.185],[50.6676,26.185],[50.6658,26.188],[50.6682,26.1853],[50.6743,26.19],[50.6715,26.1909],[50.6726,26.1928],[50.6693,26.1991],[50.6736,26.2013],[50.6792,26.1916],[50.6852,26.1944],[50.6896,26.1885],[50.6836,26.2004],[50.6884,26.2024],[50.6841,26.2099],[50.6841,26.2196],[50.6983,26.2196],[50.7096,26.1997],[50.7094,26.1974],[50.7067,26.1962],[50.7161,26.1796],[50.7204,26.1836],[50.6965,26.2247],[50.7071,26.2257],[50.7056,26.2288],[50.701,26.2288],[50.7009,26.2262],[50.6961,26.2249],[50.6666,26.2259],[50.6652,26.2265],[50.6664,26.2313],[50.6584,26.2313],[50.6584,26.2337],[50.6607,26.2338],[50.6606,26.2354],[50.6584,26.2354],[50.6585,26.241],[50.6608,26.2416],[50.6594,26.2469],[50.6613,26.247],[50.6595,26.2481],[50.6604,26.2539],[50.6729,26.2532],[50.6733,26.2605],[50.6649,26.2607],[50.6645,26.2542],[50.6605,26.2544],[50.6624,26.2674],[50.6647,26.2675],[50.6623,26.27],[50.6669,26.2708],[50.6664,26.2681],[50.669,26.2687],[50.6664,26.2674],[50.6673,26.2663],[50.6795,26.2689],[50.6815,26.2723],[50.6771,26.2773],[50.672,26.2792],[50.6704,26.274],[50.6622,26.2707],[50.6605,26.2752],[50.6632,26.2778],[50.6646,26.2755],[50.6701,26.2757],[50.6701,26.2791],[50.6637,26.279],[50.6654,26.2826],[50.6712,26.2824],[50.6731,26.2859],[50.669,26.2882],[50.6713,26.289],[50.6713,26.2908],[50.6687,26.2912],[50.6708,26.2922],[50.6701,26.2941],[50.6595,26.2958],[50.6596,26.3008],[50.657,26.2984],[50.6576,26.2937],[50.6548,26.2923],[50.6594,26.2926],[50.6572,26.2907],[50.6589,26.2901],[50.6571,26.2868],[50.6591,26.2858],[50.6582,26.2836],[50.6523,26.2853],[50.6502,26.2819],[50.6406,26.2869],[50.6422,26.2897],[50.6409,26.2878],[50.6393,26.2886],[50.6444,26.2957],[50.6448,26.3012],[50.6475,26.3016],[50.6469,26.3039],[50.6492,26.3041],[50.6499,26.3083],[50.6512,26.3071],[50.6468,26.3146],[50.6481,26.3158],[50.6516,26.3146],[50.651,26.3106],[50.6544,26.3117],[50.6527,26.3124],[50.656,26.3139],[50.6549,26.3157],[50.6568,26.3151],[50.6552,26.3192],[50.6512,26.3151],[50.653,26.3182],[50.6524,26.3213],[50.6554,26.3219],[50.655,26.3197],[50.6562,26.3215],[50.6525,26.3246],[50.6566,26.3231],[50.657,26.3192],[50.6595,26.3223],[50.6544,26.3293]]];
+function polyPath(poly){
+  return "M" + poly.map(g => PX(g[0], g[1]).join(",")).join("L") + "Z";
+}
+
+/* ================= DATA ================= */
+/* Drivers 0–100: catch, inc, acc, amen, emp, vis, supply(=saturation) */
+const AREAS = [
+ /* — Manama & the north coast — */
+ { id:"seef", name:"Seef", zone:"Commercial core", minor:true, lon:50.5385, lat:26.2382,
+   blurb:"The retail and office heart of modern Bahrain: City Centre, Seef Mall, bank headquarters, hotels. Deep employment core — and deep existing supply in every asset class.",
+   d:{catch:75, inc:70, acc:85, amen:90, emp:86, vis:62, supply:80}, land:85, far:5.0,
+   rent:{residential:5.5, retail:12.0, office:6.5, hotel:38, industrial:2.5} },
+ { id:"reef", name:"Reef Island", zone:"Reclaimed luxury", minor:true, lon:50.5695, lat:26.235,
+   blurb:"Reclaimed luxury island off the Manama corniche. Waterfront towers and a marina; premium pricing against a shallow luxury buyer pool.",
+   d:{catch:35, inc:88, acc:60, amen:56, emp:62, vis:45, supply:62}, land:60, far:3.5,
+   rent:{residential:5.8, retail:8.0, office:5.0, hotel:34, industrial:1.8} },
+ { id:"bay", name:"Bahrain Bay", zone:"Waterfront business district", minor:true, lon:50.58, lat:26.2527,
+   blurb:"Master-planned waterfront district — Four Seasons, Arcapita, new towers on reclaimed land. Bahrain's premium office and branded-residence address.",
+   d:{catch:45, inc:82, acc:76, amen:66, emp:85, vis:62, supply:70}, land:110, far:6.0,
+   rent:{residential:6.0, retail:11.0, office:7.0, hotel:42, industrial:2.0} },
+ { id:"manama", name:"Manama", zone:"City centre &amp; business district", lon:50.586, lat:26.24,
+   blurb:"The Diplomatic Area, the souq and the old CBD: ministries, banks, gold market. Bahrain's densest employment node, but an aging office stock with stubborn vacancy.",
+   d:{catch:72, inc:55, acc:80, amen:75, emp:95, vis:56, supply:76}, land:95, far:6.0,
+   rent:{residential:4.5, retail:10.0, office:6.0, hotel:32, industrial:2.0} },
+ { id:"hoora", name:"Hoora", zone:"Hotel district", minor:true, lon:50.5874, lat:26.2307,
+   blurb:"Exhibition Road's hotel-and-F&amp;B strip — the highest visitor churn per metre in Manama, feeding on Gulf weekend traffic and the exhibitions cluster.",
+   d:{catch:70, inc:48, acc:76, amen:80, emp:80, vis:78, supply:72}, land:58, far:4.0,
+   rent:{residential:4.2, retail:9.0, office:4.5, hotel:30, industrial:1.8} },
+ { id:"adliya", name:"Adliya", zone:"Urban village", lon:50.587, lat:26.2138,
+   blurb:"Bahrain's dining and gallery quarter — Block 338. Walkable, characterful, the strongest F&amp;B micro-market in the country; small plots, conservation pressure.",
+   d:{catch:66, inc:66, acc:74, amen:88, emp:70, vis:74, supply:56}, land:55, far:2.5,
+   rent:{residential:4.8, retail:10.0, office:5.0, hotel:35, industrial:1.8} },
+ { id:"juffair", name:"Juffair", zone:"High-rise residential", minor:true, lon:50.6041, lat:26.2146,
+   blurb:"Tower district on reclaimed land; US Navy base anchor, furnished-apartment economy. A decade of building has left it the most supply-saturated residential market in Bahrain.",
+   d:{catch:70, inc:60, acc:70, amen:76, emp:66, vis:76, supply:90}, land:45, far:5.0,
+   rent:{residential:4.3, retail:8.0, office:4.0, hotel:33, industrial:1.8} },
+ { id:"ummalhassam", name:"Umm Al Hassam", zone:"Urban residential", minor:true, lon:50.587, lat:26.2017,
+   blurb:"Quiet mid-market apartment district between Adliya and the sea — embassies, clinics, quick highway access; steadier than its flashier neighbours.",
+   d:{catch:58, inc:58, acc:72, amen:62, emp:70, vis:38, supply:50}, land:40, far:3.0,
+   rent:{residential:4.0, retail:6.5, office:3.8, hotel:20, industrial:1.8} },
+ { id:"sanabis", name:"Sanabis", zone:"Inner urban", lon:50.5452, lat:26.2262,
+   blurb:"Dense inner village on the Seef doorstep; modest incomes but unbeatable proximity to Bahrain's biggest employment cores and the exhibition avenue.",
+   d:{catch:68, inc:45, acc:76, amen:58, emp:76, vis:28, supply:52}, land:30, far:3.0,
+   rent:{residential:3.6, retail:6.5, office:4.0, hotel:20, industrial:1.9} },
+ /* — Muharraq island group — */
+ { id:"muharraq", name:"Muharraq (old)", zone:"Heritage urban", lon:50.6164, lat:26.2466,
+   blurb:"The old capital: pearling-path UNESCO trail, souq, dense low-rise fabric close to the airport. Modest incomes, strong local catchment, rising heritage tourism.",
+   d:{catch:76, inc:42, acc:66, amen:62, emp:52, vis:66, supply:48}, land:30, far:2.0,
+   rent:{residential:3.2, retail:6.5, office:3.0, hotel:28, industrial:1.8} },
+ { id:"busaiteen", name:"Busaiteen", zone:"University quarter", minor:true, lon:50.6028, lat:26.2719,
+   blurb:"Muharraq's university quarter — RCSI medical school, King Hamad hospital, airport workforce; steady mid-market rental demand on reclaimed frontage.",
+   d:{catch:62, inc:48, acc:68, amen:55, emp:62, vis:35, supply:52}, land:26, far:2.5,
+   rent:{residential:3.6, retail:6.0, office:3.2, hotel:22, industrial:1.7} },
+ { id:"arad", name:"Arad", zone:"Local residential", minor:true, lon:50.6389, lat:26.2536,
+   blurb:"Residential Muharraq around Arad Fort and the bay; Bahraini family heartland with improving corniche amenity and fast airport access.",
+   d:{catch:68, inc:46, acc:64, amen:56, emp:50, vis:44, supply:45}, land:21, far:1.8,
+   rent:{residential:3.2, retail:6.0, office:3.0, hotel:20, industrial:1.7} },
+ { id:"hidd", name:"Hidd", zone:"Port / industrial", lon:50.6529, lat:26.2441,
+   blurb:"Khalifa bin Salman Port, the industrial free zone, and worker housing on Muharraq's southern spit. Logistics land with improving road links.",
+   d:{catch:55, inc:44, acc:72, amen:40, emp:62, vis:22, supply:34}, land:18, far:1.5,
+   rent:{residential:3.0, retail:5.0, office:2.8, hotel:18, industrial:2.2} },
+ { id:"amwaj", name:"Amwaj Islands", zone:"Reclaimed resort", minor:true, lon:50.6663, lat:26.2905,
+   blurb:"The 2003 freehold pioneer: man-made islands with marinas, beach clubs and mid-rise apartments. Strong leisure pull, weekend Saudi traffic, but a single road in.",
+   d:{catch:42, inc:76, acc:52, amen:68, emp:40, vis:80, supply:72}, land:32, far:2.5,
+   rent:{residential:5.0, retail:8.0, office:3.5, hotel:38, industrial:1.5} },
+ { id:"dilmunia", name:"Dilmunia", zone:"Reclaimed island", minor:true, lon:50.6733, lat:26.2722,
+   blurb:"Health-and-wellness themed reclaimed island beside Amwaj — canals, clinics, mid-rise freehold; still filling in its promised amenity.",
+   d:{catch:28, inc:72, acc:52, amen:56, emp:34, vis:62, supply:66}, land:30, far:2.5,
+   rent:{residential:4.8, retail:7.5, office:3.5, hotel:30, industrial:1.5} },
+ { id:"diyar", name:"Diyar Al Muharraq", zone:"New town", minor:true, lon:50.6372, lat:26.314,
+   blurb:"Bahrain's biggest master-planned city-in-progress north of Muharraq — Marassi beachfront, Dragon City, social housing districts. A catchment being created in real time.",
+   d:{catch:38, inc:64, acc:60, amen:48, emp:36, vis:52, supply:58}, land:26, far:2.0,
+   rent:{residential:4.5, retail:7.0, office:3.0, hotel:30, industrial:1.6} },
+ /* — Northwest villa belt — */
+ { id:"budaiya", name:"Budaiya", zone:"Coastal suburban", lon:50.4524, lat:26.2156,
+   blurb:"Garden-belt villages along the northwest coast — Barbar, Diraz, Jannusan. Established Bahraini and expat villas, farm plots turning residential, light retail along Budaiya Highway.",
+   d:{catch:52, inc:74, acc:56, amen:60, emp:36, vis:30, supply:40}, land:22, far:1.0,
+   rent:{residential:3.8, retail:6.5, office:3.0, hotel:20, industrial:1.5} },
+ { id:"saar", name:"Saar", zone:"Suburban residential", lon:50.4942, lat:26.1898,
+   blurb:"Bahrain's premier expat-family suburb: compounds, international schools (St Christopher's), garden villas. High income, thin retail beyond Saar Mall — the classic under-retailed catchment.",
+   d:{catch:58, inc:86, acc:62, amen:72, emp:46, vis:25, supply:42}, land:25, far:1.2,
+   rent:{residential:4.5, retail:7.5, office:3.5, hotel:22, industrial:1.6} },
+ { id:"janabiya", name:"Janabiya", zone:"Suburban residential", minor:true, lon:50.4661, lat:26.1831,
+   blurb:"Fast-growing villa district between Saar and the causeway approach. Newer compounds, good highway access, still building out its amenity base.",
+   d:{catch:46, inc:78, acc:66, amen:55, emp:40, vis:20, supply:45}, land:24, far:1.2,
+   rent:{residential:4.0, retail:6.0, office:3.0, hotel:20, industrial:1.6} },
+ { id:"hamala", name:"Hamala", zone:"Suburban residential", minor:true, lon:50.483, lat:26.1441,
+   blurb:"Fast-growing western villa belt between Janabiya and the causeway — compounds and private schools following the Saar corridor south.",
+   d:{catch:40, inc:72, acc:60, amen:45, emp:35, vis:25, supply:45}, land:20, far:1.2,
+   rent:{residential:3.8, retail:5.5, office:2.8, hotel:18, industrial:1.5} },
+ { id:"jasra", name:"Al Jasra", zone:"Heritage village", minor:true, lon:50.452, lat:26.157,
+   blurb:"Causeway-side heritage village — craft centre, royal farms and low-density villas; more staging post than urban market.",
+   d:{catch:22, inc:55, acc:60, amen:32, emp:24, vis:38, supply:30}, land:13, far:1.0,
+   rent:{residential:3.0, retail:4.5, office:2.5, hotel:16, industrial:1.4} },
+ /* — Central belt — */
+ { id:"tubli", name:"Tubli", zone:"Inner suburban", lon:50.552, lat:26.19,
+   blurb:"Bay-side district south of Manama; affordable apartments and townhouses, quick highway access, limited amenity beyond the essentials.",
+   d:{catch:62, inc:46, acc:70, amen:46, emp:60, vis:15, supply:42}, land:20, far:1.8,
+   rent:{residential:3.2, retail:5.5, office:3.0, hotel:16, industrial:1.8} },
+ { id:"salmabad", name:"Salmabad", zone:"Light industrial", minor:true, lon:50.5254, lat:26.1846,
+   blurb:"The central light-industrial belt — workshops, showrooms and logistics sheds on the highway spine between Manama and the interior.",
+   d:{catch:55, inc:42, acc:78, amen:38, emp:66, vis:10, supply:40}, land:16, far:1.5,
+   rent:{residential:2.9, retail:5.0, office:2.8, hotel:15, industrial:2.1} },
+ { id:"isatown", name:"Isa Town", zone:"Established town", lon:50.5473, lat:26.1742,
+   blurb:"Planned 1960s town with the national stadium, education cluster and one of Bahrain's busiest traditional markets. Deep middle-income catchment.",
+   d:{catch:76, inc:52, acc:76, amen:66, emp:60, vis:20, supply:50}, land:25, far:1.8,
+   rent:{residential:3.3, retail:7.0, office:3.2, hotel:18, industrial:1.9} },
+ { id:"aali", name:"A'ali", zone:"Established town", lon:50.5274, lat:26.1545,
+   blurb:"Pottery-and-burial-mounds heritage town growing into a solid family suburb; new malls on its edges serve the central belt.",
+   d:{catch:66, inc:56, acc:70, amen:56, emp:50, vis:26, supply:46}, land:22, far:1.5,
+   rent:{residential:3.2, retail:6.0, office:3.0, hotel:17, industrial:1.8} },
+ { id:"sitra", name:"Sitra", zone:"Industrial", lon:50.622, lat:26.152,
+   blurb:"Bahrain's industrial spine — refinery, aluminum, fabrication yards — with worker housing on the island itself. Cheap land, heavy-vehicle access.",
+   d:{catch:60, inc:36, acc:66, amen:34, emp:72, vis:10, supply:34}, land:15, far:1.5,
+   rent:{residential:2.8, retail:5.0, office:2.5, hotel:15, industrial:2.3} },
+ /* — South & leisure coast — */
+ { id:"riffa", name:"Riffa", zone:"Major town", lon:50.5503, lat:26.1315,
+   blurb:"Bahrain's second city: East and West Riffa plus the Royal Golf Club estates. Big, loyal local catchment; retail has grown fast but demand keeps pace.",
+   d:{catch:82, inc:60, acc:66, amen:70, emp:46, vis:30, supply:55}, land:20, far:1.5,
+   rent:{residential:3.4, retail:7.5, office:3.2, hotel:22, industrial:1.7} },
+ { id:"hamad", name:"Hamad Town", zone:"Housing town", lon:50.4983, lat:26.1267,
+   blurb:"1980s government-housing town in the southwest; young, growing population, priced for affordability, chronically under-served in retail per capita.",
+   d:{catch:76, inc:40, acc:56, amen:48, emp:32, vis:10, supply:44}, land:12, far:1.2,
+   rent:{residential:2.8, retail:5.5, office:2.5, hotel:15, industrial:1.5} },
+ { id:"awali", name:"Awali", zone:"Garden town", lon:50.5489, lat:26.0834,
+   blurb:"The old oil-company garden town — bungalows, golf club, hospital; tiny population, institutional landowner, almost no open market.",
+   d:{catch:22, inc:66, acc:68, amen:50, emp:55, vis:15, supply:25}, land:15, far:0.8,
+   rent:{residential:3.4, retail:5.0, office:3.0, hotel:16, industrial:1.6} },
+ { id:"zallaq", name:"Zallaq", zone:"Resort coast", lon:50.487, lat:26.0485,
+   blurb:"The southwest leisure coast: Sofitel, Jumeirah, the F1 circuit up the road, beach residences. Thin permanent population; demand arrives on weekends.",
+   d:{catch:26, inc:62, acc:58, amen:44, emp:26, vis:74, supply:42}, land:18, far:1.2,
+   rent:{residential:3.6, retail:6.0, office:2.5, hotel:40, industrial:1.4} },
+ { id:"durrat", name:"Durrat Al Bahrain", zone:"Resort south", lon:50.6113, lat:25.8645,
+   blurb:"The southern mega-resort: reclaimed atolls of villas and a marina, an hour from Manama; weekend-home demand, thin year-round services.",
+   d:{catch:14, inc:70, acc:38, amen:45, emp:15, vis:64, supply:55}, land:20, far:1.0,
+   rent:{residential:3.8, retail:6.0, office:2.5, hotel:28, industrial:1.2} },
+];
+AREAS.forEach(a => { const p = PX(a.lon, a.lat); a.x = p[0]; a.y = p[1]; });
+
+const USES = [
+ { id:"residential", label:"Residential", css:"--s1",
+   w:{inc:.25, amen:.20, acc:.15, emp:.15, invsupply:.25},
+   def:{build:300, eff:82, opex:18, cap:7.0, occ:92} },
+ { id:"retail", label:"Local Retail", css:"--s2",
+   w:{catch:.35, inc:.20, acc:.15, vis:.05, invsupply:.25},
+   def:{build:340, eff:75, opex:30, cap:8.0, occ:88} },
+ { id:"office", label:"Office", css:"--s3",
+   w:{emp:.40, acc:.20, amen:.10, invsupply:.30},
+   def:{build:360, eff:80, opex:30, cap:9.0, occ:80} },
+ { id:"hotel", label:"Hotel", css:"--s4",
+   w:{vis:.45, amen:.20, acc:.10, invsupply:.25},
+   def:{build:550, eff:65, opex:55, cap:9.5, occ:65}, revpar:true },
+ { id:"industrial", label:"Industrial", css:"--s5",
+   w:{acc:.35, cheap:.30, invsupply:.20, invinc:.15},
+   def:{build:220, eff:90, opex:18, cap:8.5, occ:92} },
+];
+
+const DRIVER_LABELS = { catch:"Catchment", inc:"Income", acc:"Access", amen:"Amenity", emp:"Employment", vis:"Visitor pull", supply:"Supply pressure" };
+
+function driverVal(a, key){
+  if (key === "invsupply") return 100 - a.d.supply;
+  if (key === "invinc")   return 100 - a.d.inc;
+  if (key === "cheap")    return Math.max(0, Math.min(100, 100 - (a.land - 8) * 4 ));
+  return a.d[key];
+}
+function useScore(a, u){
+  let s = 0;
+  for (const k in u.w) s += u.w[k] * driverVal(a, k);
+  return Math.round(s);
+}
+function scoreBand(s){ return s >= 70 ? "excellent" : s >= 55 ? "strong" : s >= 40 ? "moderate" : "weak"; }
+
+
+/* ================= FORMAT ================= */
+const fmtBD = v => {
+  const a = Math.abs(v);
+  if (a >= 1e6) return "BD " + (v/1e6).toFixed(2) + "m";
+  if (a >= 1e3) return "BD " + Math.round(v/1e3).toLocaleString() + "k";
+  return "BD " + Math.round(v).toLocaleString();
+};
+const fmtPct = (v, d=1) => (v*100).toFixed(d) + "%";
+function fmtShort(v){
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v/1e6).toFixed(1) + "m";
+  if (a >= 1e3) return Math.round(v/1e3) + "k";
+  return Math.round(v).toString();
+}
+const ICON = {
+  dev:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>',
+  marg: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>',
+  no:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+
+
+/* ================= MOTION LAYER ================= */
+const MO = {
+  on: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  set(v){ this.on = v; document.documentElement.classList.toggle("anim-on", v);
+          const b=$("motionBtn"); if(b){ b.setAttribute("aria-pressed", String(v)); $("motionLbl").textContent = v ? "Motion on" : "Motion off"; } },
+  stagger(nodes, step=28, base=0){ nodes.forEach((n,i)=> n.style.setProperty("--d", (base + i*step) + "ms")); },
+  /* restart a CSS animation on an element that may already carry it */
+  kick(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+};
+
+/* animated number ticker — preserves prefix/suffix, matches decimals & separators */
+const NUMRE = /-?[\d,]*\.?\d+/;
+function tickText(el, next){
+  const prevStr = el.dataset.val || "", cur = String(next);
+  el.dataset.val = cur;
+  if (!MO.on || !prevStr) { el.textContent = cur; return; }
+  const a = prevStr.match(NUMRE), b = cur.match(NUMRE);
+  if (!a || !b) { el.textContent = cur; return; }
+  const from = parseFloat(a[0].replace(/,/g,"")), to = parseFloat(b[0].replace(/,/g,""));
+  if (!isFinite(from) || !isFinite(to) || from === to) { el.textContent = cur; return; }
+  const dec = (b[0].split(".")[1] || "").length, grp = b[0].includes(",");
+  const fmt = v => { let t = v.toFixed(dec); if (grp) { const p = t.split("."); p[0] = (+p[0]).toLocaleString(); t = p.join("."); } return cur.replace(NUMRE, t); };
+  /* paint the true value synchronously first — the tween is pure enhancement, so a
+     backgrounded tab (rAF paused) still shows the right number rather than nothing */
+  el.textContent = cur;
+  if (document.hidden) return;
+  const t0 = performance.now(), dur = 620;
+  el.__anim && cancelAnimationFrame(el.__anim);
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); /* expo-ish out */
+    el.textContent = fmt(from + (to - from) * e);
+    if (p < 1) el.__anim = requestAnimationFrame(step); else el.textContent = cur;
+  };
+  el.__anim = requestAnimationFrame(step);
+}
+
+/* split a short headline into animatable characters */
+function splitHeadline(h){
+  if (h.dataset.split) return;
+  const txt = h.textContent; h.dataset.split = "1";
+  h.setAttribute("aria-label", txt);
+  h.innerHTML = [...txt].map((c,i) =>
+    `<span class="ch" aria-hidden="true" style="--d:${i*16}ms">${c === " " ? "&nbsp;" : c}</span>`).join("");
+}
+
+/* ================= STATE ================= */
+const state = { areaId:"saar", useId:"residential", lens:"", stratTouched:false, matrixMode:"auto" };
+const $ = id => document.getElementById(id);
+const area = () => AREAS.find(a => a.id === state.areaId);
+const use  = () => USES.find(u => u.id === state.useId);
+
+/* ================= MAP ================= */
+function lensColor(score, min, max){
+  const t = max > min ? (score - min) / (max - min) : 0.5;
+  const step = Math.min(4, Math.floor(t * 5));
+  return `var(--seq${step + 1})`;
+}
+
+/* Greedy label placement: first candidate offset that collides with nothing wins. */
+function placeLabels(labelSet){
+  AREAS.forEach(a => { delete a.lbl; });
+  const placed = [];
+  const est = n => n.length * 5.4 + 3;
+  const CAND = [
+    {anchor:"start", dx:8,  dy:3.5},
+    {anchor:"end",   dx:-8, dy:3.5},
+    {anchor:"start", dx:7,  dy:-6},
+    {anchor:"end",   dx:-7, dy:-6},
+    {anchor:"start", dx:7,  dy:12},
+    {anchor:"end",   dx:-7, dy:12},
+    {anchor:"middle",dx:0,  dy:-10},
+    {anchor:"middle",dx:0,  dy:15},
+    /* far offsets — rendered with a leader line back to the dot */
+    {anchor:"start", dx:18, dy:-14, lead:true},
+    {anchor:"end",   dx:-18, dy:-14, lead:true},
+    {anchor:"start", dx:18, dy:20, lead:true},
+    {anchor:"end",   dx:-18, dy:20, lead:true},
+    {anchor:"middle",dx:0,  dy:-24, lead:true},
+    {anchor:"middle",dx:0,  dy:28, lead:true},
+    {anchor:"start", dx:30, dy:3.5, lead:true},
+    {anchor:"end",   dx:-30, dy:3.5, lead:true},
+    {anchor:"start", dx:34, dy:-24, lead:true},
+    {anchor:"end",   dx:-34, dy:-24, lead:true},
+    {anchor:"start", dx:34, dy:28, lead:true},
+    {anchor:"end",   dx:-34, dy:28, lead:true},
+    {anchor:"middle",dx:0,  dy:-38, lead:true},
+    {anchor:"middle",dx:0,  dy:42, lead:true},
+  ];
+  const overlaps = (b, c) => !(b[2] < c[0] || b[0] > c[2] || b[3] < c[1] || b[1] > c[3]);
+  labelSet.forEach(ar => {
+    const w = est(ar.name);
+    let pick = null, box = null;
+    const cands = ar.lp ? [ar.lp, ...CAND] : CAND;
+    for (const c of cands) {
+      const tx = ar.x + c.dx, ty = ar.y + c.dy;
+      const x1 = c.anchor === "start" ? tx : c.anchor === "end" ? tx - w : tx - w/2;
+      const b = [x1, ty - 8.5, x1 + w, ty + 2];
+      if (b[0] < 3 || b[2] > MAPW - 3 || b[1] < 3 || b[3] > MAPH - 3) continue;
+      if (placed.some(p => overlaps(b, p))) continue;
+      if (AREAS.some(o => o !== ar && overlaps(b, [o.x - 6, o.y - 6, o.x + 6, o.y + 6]))) continue;
+      pick = {anchor: c.anchor, tx, ty, lead: !!c.lead}; box = b; break;
+    }
+    if (!pick) { const tx = ar.x + 8, ty = ar.y + 3.5; pick = {anchor:"start", tx, ty}; box = [tx, ty - 8.5, tx + w, ty + 2]; }
+    placed.push(box);
+    ar.lbl = pick;
+  });
+}
+
+function buildMap(){
+  placeLabels(AREAS.filter(a => !a.minor || a.id === state.areaId));
+  let lensU = null, lensMin = 0, lensMax = 100;
+  if (state.lens) {
+    lensU = USES.find(u => u.id === state.lens);
+    const ss = AREAS.map(a => useScore(a, lensU));
+    lensMin = Math.min(...ss); lensMax = Math.max(...ss);
+  }
+
+  const land = COAST_POLYS.map((p, n) =>
+    `<path class="coast" pathLength="1" style="--d:${140 + n * 70}ms" fill="var(--land)" stroke="var(--land-line)" stroke-width="1.1" stroke-linejoin="round" d="${polyPath(p)}"/>`).join("");
+
+  const cx0 = MAPW / 2, cy0 = MAPH / 2;
+  const far = Math.max(...AREAS.map(a => Math.hypot(a.x - cx0, a.y - cy0))) || 1;
+  const nodes = AREAS.map(a => {
+    const isSel = a.id === state.areaId;
+    const delay = 900 + Math.round((Math.hypot(a.x - cx0, a.y - cy0) / far) * 520);
+    const isMinor = a.minor && !isSel;
+    let dotFill = "", r = isSel ? 5.5 : isMinor ? 2.7 : 3.8;
+    if (lensU) {
+      const s = useScore(a, lensU);
+      dotFill = `style="fill:${lensColor(s, lensMin, lensMax)}"`;
+      r = isSel ? 6.5 : isMinor ? 4 : 4.8;
+    }
+    const L = a.lbl;
+    let leader = "";
+    if (L && L.lead) {
+      const ex = L.anchor === "start" ? L.tx - 2 : L.anchor === "end" ? L.tx + 2 : L.tx;
+      const ey = L.ty - 3;
+      const dx = ex - a.x, dy = ey - a.y, len = Math.hypot(dx, dy) || 1;
+      const sx = a.x + dx/len * (r + 2), sy = a.y + dy/len * (r + 2);
+      leader = `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex}" y2="${ey}" stroke="var(--ink-3)" stroke-width="0.8" opacity="0.75"/>`;
+    }
+    return `<g class="district ${isSel ? "sel" : ""}${isMinor ? " minor" : ""}" style="--d:${delay}ms" data-id="${a.id}" tabindex="0" role="button" aria-label="${a.name}">
+      <circle cx="${a.x}" cy="${a.y}" r="13" fill="transparent"></circle>
+      ${isSel ? `<circle class="ping" cx="${a.x}" cy="${a.y}" r="${r + 3.5}" stroke-width="1.6"></circle>
+      <circle class="ring" cx="${a.x}" cy="${a.y}" r="${r + 3.5}"></circle>` : ""}
+      ${leader}
+      <circle class="dot" cx="${a.x}" cy="${a.y}" r="${r}" ${dotFill}></circle>
+      ${L ? `<text x="${L.tx}" y="${L.ty}" text-anchor="${L.anchor}">${a.name}</text>` : ""}
+    </g>`;
+  }).join("");
+
+  const cwA = PX(50.449, 26.157), cwB = PX(50.412, 26.152), cwC = PX(50.373, 26.148);
+  const scale5 = 5 * (PXLAT / 110.9);
+  const sb = [64, MAPH - 22];
+  const gulf = PX(50.40, 26.295), south = PX(50.55, 25.935);
+
+  return `
+  <svg viewBox="0 0 ${MAPW} ${MAPH}" aria-label="Map of Bahrain with selectable districts">
+    <defs>
+      <radialGradient id="seaGrad" cx="42%" cy="28%" r="85%">
+        <stop offset="0%" stop-color="var(--sea)"/>
+        <stop offset="100%" stop-color="var(--sea-deep)"/>
+      </radialGradient>
+      <filter id="blurA" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+      <clipPath id="frame"><rect x="0" y="0" width="${MAPW}" height="${MAPH}"/></clipPath>
+    </defs>
+    <rect x="0" y="0" width="${MAPW}" height="${MAPH}" fill="url(#seaGrad)"/>
+    <g clip-path="url(#frame)" filter="url(#blurA)">
+      <ellipse class="caustic" style="--dur:24s" cx="${MAPW*0.18}" cy="${MAPH*0.16}" rx="70" ry="44" fill="var(--primary)" opacity=".5"/>
+      <ellipse class="caustic" style="--dur:31s" cx="${MAPW*0.84}" cy="${MAPH*0.62}" rx="86" ry="52" fill="var(--accent)" opacity=".4"/>
+      <ellipse class="caustic" style="--dur:27s" cx="${MAPW*0.30}" cy="${MAPH*0.88}" rx="64" ry="40" fill="var(--primary)" opacity=".35"/>
+    </g>
+    <path class="causeway" fill="none" stroke="var(--land-line)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"
+      d="M${cwA[0]},${cwA[1]} L${cwB[0]},${cwB[1]} L${cwC[0]},${cwC[1]} L0,${cwC[1] + 6}"/>
+    ${land}
+    <text class="geo-label" x="${gulf[0]}" y="${gulf[1]}">Gulf of Bahrain</text>
+    <text class="geo-label" x="${south[0]}" y="${south[1]}" text-anchor="middle">Southern Governorate</text>
+    <text class="geo-label" x="6" y="${cwC[1] + 46}">King Fahd Causeway</text>
+    <text class="geo-label" x="6" y="${cwC[1] + 58}">to Saudi Arabia</text>
+    <text class="geo-label" x="${MAPW - 8}" y="${MAPH - 12}" text-anchor="end">Hawar Islands ≈ 40 km SE (not shown)</text>
+    <g stroke="var(--ink-3)" stroke-width="1.4" fill="none">
+      <line x1="${sb[0]}" y1="${sb[1]}" x2="${sb[0] + scale5}" y2="${sb[1]}"/>
+      <line x1="${sb[0]}" y1="${sb[1]-4}" x2="${sb[0]}" y2="${sb[1]+4}"/>
+      <line x1="${sb[0] + scale5}" y1="${sb[1]-4}" x2="${sb[0] + scale5}" y2="${sb[1]+4}"/>
+    </g>
+    <text class="geo-label" x="${sb[0] + scale5/2}" y="${sb[1] - 7}" text-anchor="middle">5 km</text>
+    <g transform="translate(${sb[0] - 28},${sb[1] - 18})" fill="var(--ink-3)">
+      <path d="M0,14 L5,0 L10,14 L5,10 Z"/>
+      <text class="geo-label" x="5" y="26" text-anchor="middle">N</text>
+    </g>
+    ${nodes}
+  </svg>`;
+}
+
+function renderChips(){
+  $("chips").innerHTML = AREAS.filter(a => a.minor).map(a =>
+    `<button class="${a.id === state.areaId ? "on" : ""}" data-id="${a.id}">${a.name}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach(b =>
+    b.addEventListener("click", () => { state.areaId = b.dataset.id; syncArea(); }));
+}
+
+function renderMap(){
+  renderChips();
+  $("mapholder").innerHTML = buildMap();
+  const tip = $("mapTip"), card = document.querySelector(".mapwrap");
+  $("mapholder").querySelectorAll(".district").forEach(g => {
+    const a = AREAS.find(x => x.id === g.dataset.id);
+    const go = () => { state.areaId = a.id; syncArea(); };
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    g.addEventListener("mousemove", e => {
+      const best = USES.map(u => ({u, s: useScore(a, u)})).sort((x,y) => y.s - x.s)[0];
+      const lensU = state.lens ? USES.find(u => u.id === state.lens) : null;
+      tip.innerHTML = `<b>${a.name}</b><br>${lensU ? lensU.label + " score " + useScore(a, lensU)
+        : "best fit: " + best.u.label + " · " + best.s}`;
+      const r = card.getBoundingClientRect();
+      tip.style.left = Math.min(r.width - 160, e.clientX - r.left + 14) + "px";
+      tip.style.top  = (e.clientY - r.top - 12) + "px";
+      tip.style.opacity = 1;
+    });
+    g.addEventListener("mouseleave", () => tip.style.opacity = 0);
+  });
+}
+
+/* ================= EXPLORE ================= */
+function renderExplore(){
+  const a = area();
+  $("ctxArea").value = a.id;
+  $("aName").textContent = a.name;
+  $("aZone").textContent = a.zone;
+  $("aBlurb").innerHTML = a.blurb;
+
+  const scored = USES.map(u => ({u, s: useScore(a, u)})).sort((x,y) => y.s - x.s);
+  const best = scored[0], second = scored[1];
+  $("bars").innerHTML = USES.map(u => {
+    const s = useScore(a, u);
+    return `<div class="bar ${u.id===best.u.id?"best":""}">
+      <div class="n"><span class="sw" style="background:var(${u.css})"></span>${u.label}</div>
+      <div class="tk"><div class="fl" style="width:${s}%;background:var(${u.css})"></div></div>
+      <div class="v">${s}</div></div>`;
+  }).join("");
+
+  MO.stagger([...$("bars").querySelectorAll(".fl")], 55, 80);
+  $("drivers").innerHTML = Object.keys(DRIVER_LABELS).map(k => {
+    const v = a.d[k];
+    return `<div class="drv"><div class="k">${DRIVER_LABELS[k]}</div><div class="v">${v}</div><div class="b"><i style="width:${v}%"></i></div></div>`;
+  }).join("") + `<div class="drv"><div class="k">Land BD/ft²</div><div class="v">${a.land}</div><div class="b"><i style="width:${Math.min(100,a.land)}%"></i></div></div>`;
+
+  MO.stagger([...$("drivers").children], 40, 120);
+  MO.stagger([...$("drivers").querySelectorAll(".b i")], 40, 220);
+  const combo = (best.u.id === "residential" && second.u.id === "retail" && second.s >= 55);
+  $("callout").innerHTML = `Suggested use: <b>${combo ? "Residential + local retail" : best.u.label}</b> — ${best.u.label.toLowerCase()} scores <b>${best.s}/100</b> (${scoreBand(best.s)})${second.s >= 55 ? `, with ${second.u.label.toLowerCase()} viable as a second layer at ${second.s}` : `; next-best ${second.u.label.toLowerCase()} trails at ${second.s}`}.${a.d.supply >= 70 ? " High supply pressure here — pricing power is the risk, not demand." : ""}`;
+}
+
+function syncArea(){
+  renderExplore();
+  renderMap();
+  applyDefaults();
+  runModel();
+}
+
+/* ================= MODEL DEFAULTS ================= */
+/* Construction cost rises with density: low-rise base → tower premium (structure, cores, MEP, parking). */
+function farBuild(u, far){
+  return Math.round(u.def.build * Math.min(1.8, 1 + 0.11 * Math.max(0, far - 1)) / 5) * 5;
+}
+function applyDefaults(){
+  const a = area(), u = use();
+  $("inLand").value = a.land;
+  $("inFar").value  = a.far;
+  $("inBuild").value = farBuild(u, a.far);
+  $("inEff").value = u.def.eff;
+  $("inOpex").value = u.def.opex;
+  $("inCap").value = u.def.cap;
+  $("inOcc").value = u.def.occ;
+  $("inRent").value = a.rent[u.id];
+  $("fRent").querySelector("label").innerHTML = u.revpar
+    ? 'Room revenue <span class="unit">BD / m² leasable / mo at 100% occ</span>'
+    : 'Rent <span class="unit">BD / m² / month</span>';
+  // End-user sale prices in Bahrain capitalize below investment yields (lifestyle premium):
+  // residential sells around a 5.8% implied net yield; other uses near their cap less 100 bps.
+  const saleYield = u.id === "residential" ? 0.058 : (u.def.cap - 1) / 100;
+  $("inSale").value = Math.round(a.rent[u.id] * 12 / saleYield / 10) * 10;
+  // Merchant-build is the norm for residential in Bahrain; income uses default to hold —
+  // but never override a strategy the user chose by hand.
+  if (!state.stratTouched) $("ctxStrat").value = u.id === "residential" ? "sell" : "hold";
+}
+
+/* ================= FINANCE ================= */
+function readInputs(){
+  const n = id => parseFloat($(id).value) || 0;
+  return {
+    plot:n("inPlot"), far:n("inFar"), eff:n("inEff")/100,
+    land:n("inLand"), build:n("inBuild"), soft:n("inSoft")/100, cont:n("inCont")/100,
+    ltc:n("inLtc")/100, rate:n("inRate")/100, conMo:n("inConMo"), leaseMo:n("inLeaseMo"),
+    rent:n("inRent"), sale:n("inSale"), occ:n("inOcc")/100, opex:n("inOpex")/100,
+    grow:n("inGrow")/100, cap:n("inCap")/100,
+    strategy:$("ctxStrat").value
+  };
+}
+
+function computeModel(i){
+  const gfa = i.plot * i.far;
+  const nla = gfa * i.eff;
+  const landCost = i.plot * 10.7639 * i.land;
+  const hard = gfa * i.build;
+  const soft = hard * i.soft;
+  const cont = hard * i.cont;
+  const baseCost = landCost + hard + soft + cont;
+  const debt = baseCost * i.ltc;
+  const idc = debt * i.rate * (i.conMo/12) * 0.55;
+  const tdc = baseCost + idc;
+  const equity = tdc - debt;
+
+  const gpr = nla * i.rent * 12;                    // gross potential rent
+  const noiStab = gpr * i.occ * (1 - i.opex);       // stabilized NOI
+  const yoc = noiStab / tdc;
+  const ds = debt * i.rate;                          // interest-only debt service
+  const beOcc = ds / (gpr * (1 - i.opex));
+  const dscr = ds > 0 ? noiStab / ds : Infinity;
+  const stabValue = i.cap > 0 ? noiStab / i.cap : 0;
+  const margin = (stabValue - tdc) / tdc;
+
+  // 10y cash flows (levered equity)
+  const conYears = Math.max(1, Math.ceil(i.conMo/12));
+  const cf = new Array(11).fill(0);
+  const eqPerYear = equity / conYears;
+  for (let y = 0; y < conYears; y++) cf[y] -= eqPerYear;
+
+  const leaseYears = Math.ceil(i.leaseMo/12);
+  let saleRevenue = 0, devMarginSell = 0, profitSell = 0;
+  if (i.strategy === "sell") {
+    saleRevenue = nla * i.sale;
+    profitSell = saleRevenue * 0.98 - tdc;
+    devMarginSell = (saleRevenue - tdc) / tdc;
+    const sellYears = Math.max(1, leaseYears + 1);
+    for (let y = 0; y < sellYears; y++) {
+      const yr = conYears + y;
+      if (yr <= 10) cf[yr] += saleRevenue / sellYears * 0.98; // 2% selling cost
+    }
+    const lastYr = Math.min(10, conYears + sellYears - 1);
+    cf[lastYr] -= debt;  // repay construction debt from proceeds
+  } else {
+    for (let y = conYears; y <= 10; y++) {
+      const opYear = y - conYears;
+      let occNow = i.occ;
+      if (opYear === 0 && i.leaseMo > 0) occNow = i.occ * 0.55;
+      else if (opYear === 1 && i.leaseMo > 12) occNow = i.occ * 0.85;
+      const noiY = gpr * occNow * (1 - i.opex) * Math.pow(1 + i.grow, Math.max(0, opYear));
+      cf[y] += noiY - ds;
+    }
+    const noiExit = gpr * i.occ * (1 - i.opex) * Math.pow(1 + i.grow, 10 - conYears + 1);
+    if (i.cap > 0) cf[10] += noiExit / i.cap * 0.98 - debt;
+  }
+
+  const irr = solveIRR(cf);
+  const totalIn = cf.reduce((s,v) => s + (v > 0 ? v : 0), 0);
+  const totalOut = -cf.reduce((s,v) => s + (v < 0 ? v : 0), 0);
+  const em = totalOut > 0 ? totalIn / totalOut : 0;
+
+  return { gfa, nla, landCost, hard, soft, cont, idc, tdc, debt, equity,
+           gpr, noiStab, yoc, ds, beOcc, dscr, stabValue, margin, cf, irr, em,
+           saleRevenue, devMarginSell, profitSell };
+}
+
+function npv(rate, cf){ return cf.reduce((s,v,t) => s + v / Math.pow(1+rate, t), 0); }
+function solveIRR(cf){
+  const hasNeg = cf.some(v => v < 0), hasPos = cf.some(v => v > 0);
+  if (!hasNeg || !hasPos) return null;
+  let lo = -0.95, hi = 3.0;
+  if (npv(lo, cf) * npv(hi, cf) > 0) return null;
+  for (let k = 0; k < 90; k++) {
+    const mid = (lo + hi)/2, v = npv(mid, cf);
+    if (Math.abs(v) < 1e-7) return mid;
+    if (npv(lo, cf) * v < 0) hi = mid; else lo = mid;
+  }
+  return (lo + hi)/2;
+}
+
+/* Residual land value: the BD/ft² at which the project just clears its hurdle. */
+function maxLandBid(i){
+  const clears = L => {
+    const m = computeModel(Object.assign({}, i, {land: L}));
+    return i.strategy === "sell" ? m.devMarginSell - 0.18 : m.yoc - i.cap - 0.015;
+  };
+  if (clears(0) < 0) return 0;          // never pencils, even on free land
+  let lo = 0, hi = 400;
+  if (clears(hi) > 0) return hi;        // pencils beyond any real asking price
+  for (let k = 0; k < 60; k++) {
+    const mid = (lo + hi)/2;
+    if (clears(mid) > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi)/2;
+}
+
+
+/* ================= RESULTS ================= */
+function verdictOf(i, m, locScore){
+  const sell = i.strategy === "sell";
+  if (sell) {
+    if (m.devMarginSell >= 0.18 && locScore >= 50) return ["v-dev","Develop","dev"];
+    if (m.devMarginSell >= 0.18) return ["v-marg","Marginal","marg"];
+    if (m.devMarginSell >= 0.08) return ["v-marg","Marginal","marg"];
+    return ["v-no","Do not develop","no"];
+  }
+  const spread = m.yoc - i.cap;
+  if (spread >= 0.015 && locScore >= 50 && m.beOcc <= 0.85) return ["v-dev","Develop","dev"];
+  if (spread >= 0.005) return ["v-marg","Marginal","marg"];
+  if (spread >= 0.015) return ["v-marg","Marginal","marg"];
+  return ["v-no","Do not develop","no"];
+}
+
+function runModel(){
+  const i = readInputs();
+  const m = computeModel(i);
+  const a = area(), u = use();
+  const locScore = useScore(a, u);
+  const sell = i.strategy === "sell";
+
+  $("fRent").classList.toggle("off", sell);
+  $("fSale").classList.toggle("off", !sell);
+  ["fOcc","fOpex","fGrow","fCap"].forEach(id => $(id).classList.toggle("off", sell));
+
+  const [vc, vt, vk] = verdictOf(i, m, locScore);
+  const pill = `<span class="vpill ${vc}">${ICON[vk]}${vt}</span>`;
+  const changed = state._lastVerdict !== vt;
+  state._lastVerdict = vt;
+  $("ctxVerdict").innerHTML = pill;
+  $("bigVerdict").innerHTML = pill;
+  if (changed) document.querySelectorAll(".vpill").forEach(p => MO.kick(p, "pop"));
+  $("verdictWhy").innerHTML = sell
+    ? `Sell-out margin <b style="color:var(--ink)">${fmtPct(m.devMarginSell)}</b> on cost against an institutional hurdle of roughly 15–20%. Location score for ${u.label.toLowerCase()} in ${a.name}: <b style="color:var(--ink)">${locScore}/100</b>.${m.devMarginSell >= 0.18 && locScore < 50 ? " Capped at marginal: weak location score." : ""}`
+    : `Yield on cost <b style="color:var(--ink)">${fmtPct(m.yoc)}</b> against a <b style="color:var(--ink)">${fmtPct(i.cap,2)}</b> exit yield — a spread of <b style="color:var(--ink)">${((m.yoc-i.cap)*10000).toFixed(0)} bps</b>, where 150 is the bar. Location score <b style="color:var(--ink)">${locScore}/100</b>.${m.beOcc > 0.85 ? " Break-even occupancy is uncomfortably high." : ""}`;
+
+  const rlv = maxLandBid(i);
+  const rlvNote = rlv <= 0 ? "never pencils here"
+    : rlv >= 400 ? "clears at any realistic price"
+    : (i.land <= rlv ? `headroom over your BD ${i.land}` : `you assumed BD ${i.land} — overpaying`);
+
+  const k = [["Total cost", fmtBD(m.tdc), `${fmtBD(m.tdc/m.gfa)} per m² built`, 0],
+             ["Floor area", Math.round(m.gfa).toLocaleString()+" m²", Math.round(m.nla).toLocaleString()+" m² "+(sell?"sellable":"usable"), 0]];
+  if (sell) {
+    k.push(["Sale revenue", fmtBD(m.saleRevenue), "before 2% selling cost", 0]);
+    k.push(["Profit", fmtBD(m.profitSell), "after selling cost", 0]);
+    k.push(["Margin on cost", fmtPct(m.devMarginSell), "hurdle ≥ 18%", 0]);
+  } else {
+    k.push(["Net income", fmtBD(m.noiStab), fmtPct(i.occ,0)+" occupied, net of costs", 0]);
+    k.push(["Yield on cost", fmtPct(m.yoc), "vs "+fmtPct(i.cap,2)+" exit yield", 0]);
+    k.push(["Break-even occupancy", m.beOcc > 1.5 ? ">150%" : fmtPct(m.beOcc), "to cover the loan", 0]);
+    k.push(["DSCR", m.dscr === Infinity ? "—" : m.dscr.toFixed(2)+"×", "income ÷ loan payments", 0]);
+    k.push(["Value created", fmtPct(m.margin), "over total cost", 0]);
+  }
+  k.push(["Max land bid", rlv >= 400 ? ">BD 400" : "BD "+rlv.toFixed(0)+"/ft²", rlvNote, 1]);
+  k.push(["Equity needed", fmtBD(m.equity), fmtPct(1-i.ltc,0)+" of cost", 0]);
+  k.push(["10-yr return", m.irr == null ? "—" : fmtPct(m.irr), "multiple "+m.em.toFixed(2)+"×", 0]);
+  const prev = {}; $("kpis").querySelectorAll(".kpi").forEach(c => prev[c.dataset.k] = c.querySelector(".v").dataset.val);
+  const firstPaint = !$("kpis").children.length;
+  $("kpis").innerHTML = k.map(x => `<div class="kpi${x[3]?" hi":""}" data-k="${x[0]}"><div class="k">${x[0]}</div><div class="v mono"></div><div class="s">${x[2]}</div></div>`).join("");
+  $("kpis").querySelectorAll(".kpi").forEach(c => {
+    const v = c.querySelector(".v"), label = c.dataset.k;
+    if (prev[label] !== undefined) v.dataset.val = prev[label];
+    tickText(v, k.find(x => x[0] === label)[1]);
+    if (!firstPaint && prev[label] !== undefined && prev[label] !== v.dataset.val) MO.kick(c, "flash");
+  });
+  if (firstPaint) MO.stagger([...$("kpis").children], 42);
+  else [...$("kpis").children].forEach(c => c.style.setProperty("--d", "0ms"));
+
+  $("tdcRows").innerHTML =
+    [["Land", m.landCost],["Construction", m.hard],["Design &amp; fees", m.soft],["Contingency", m.cont],["Interest while building", m.idc]]
+      .map(r => `<div class="row"><span class="n">${r[0]}</span><span class="a mono">${fmtBD(r[1])}</span></div>`).join("")
+    + `<div class="row tot"><span class="n">Total development cost</span><span class="a mono">${fmtBD(m.tdc)}</span></div>`
+    + `<div class="row"><span class="n">— debt (${fmtPct(i.ltc,0)} of cost)</span><span class="a mono">${fmtBD(m.debt)}</span></div>`
+    + `<div class="row"><span class="n">— equity</span><span class="a mono">${fmtBD(m.equity)}</span></div>`;
+
+  drawCashflow(m.cf);
+  drawSens(i);
+  drawRank(i, u);
+}
+
+/* ================= CHARTS ================= */
+function drawCashflow(cf){
+  const W=520,H=230,padL=50,padR=8,padT=12,padB=24;
+  const iw=W-padL-padR, ih=H-padT-padB;
+  const maxAbs=Math.max(...cf.map(Math.abs),1), y0=padT+ih/2, sc=(ih/2-4)/maxAbs, bw=iw/cf.length;
+  let bars="",labs="";
+  cf.forEach((v,t)=>{
+    const x=padL+t*bw+bw*.15, w=bw*.7, h=Math.max(1,Math.abs(v)*sc), y=v>=0?y0-h:y0, r=3;
+    bars+=`<rect class="cfb" style="--d:${60+t*38}ms;--o:${v>=0?'center bottom':'center top'}" data-t="${t}" data-v="${v}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(r,h/2)}" fill="${v>=0?'var(--primary)':'var(--s2)'}" stroke="var(--panel)" stroke-width="1"/>`;
+    labs+=`<text x="${padL+t*bw+bw/2}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="var(--ink-3)" font-family="system-ui">Y${t}</text>`;
+  });
+  const g=[maxAbs,maxAbs/2,0,-maxAbs/2,-maxAbs].map(v=>{
+    const y=y0-v*sc;
+    return `<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="${v===0?'var(--axis)':'var(--grid)'}" stroke-width="1"/>
+      <text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="9.5" fill="var(--ink-3)" font-family="system-ui">${fmtShort(v)}</text>`;
+  }).join("");
+  $("cfChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-label="Levered equity cash flow by year">${g}${bars}${labs}</svg>`;
+  const tip=$("cfTip"), panel=$("cfPanel");
+  $("cfChart").querySelectorAll(".cfb").forEach(b=>{
+    b.addEventListener("mousemove",e=>{
+      tip.innerHTML=`Year ${b.dataset.t} · <b>${fmtBD(parseFloat(b.dataset.v))}</b>`;
+      const r=panel.getBoundingClientRect();
+      tip.style.left=Math.min(r.width-150,e.clientX-r.left+12)+"px";
+      tip.style.top=(e.clientY-r.top-34)+"px"; tip.style.opacity=1;
+    });
+    b.addEventListener("mouseleave",()=>tip.style.opacity=0);
+  });
+  $("cfTable").innerHTML=`<table><tr><th>Year</th>${cf.map((_,t)=>`<th>Y${t}</th>`).join("")}</tr><tr><td>Equity</td>${cf.map(v=>`<td>${fmtShort(v)}</td>`).join("")}</tr></table>`;
+}
+
+function drawSens(base){
+  const sh=[-.2,-.1,0,.1,.2], sell=base.strategy==="sell";
+  let h=`<table class="grid"><tr><th>${sell?"Price":"Rent"} ↓ / Cost →</th>`+sh.map(c=>`<th>${c>0?"+":""}${Math.round(c*100)}%</th>`).join("")+"</tr>";
+  sh.slice().reverse().forEach((r,ri)=>{
+    h+=`<tr><th>${r>0?"+":""}${Math.round(r*100)}%</th>`;
+    sh.forEach((c,ci)=>{
+      const i2=Object.assign({},base); i2.build=base.build*(1+c);
+      if(sell) i2.sale=base.sale*(1+r); else i2.rent=base.rent*(1+r);
+      const v=computeModel(i2).irr, isB=(r===0&&c===0);
+      h+=`<td class="sensCell ${isB?"base":""} mono" style="--d:${(ri+ci)*38}ms">${v==null?"—":(v*100).toFixed(1)+"%"}</td>`;
+    });
+    h+="</tr>";
+  });
+  $("sens").innerHTML=h+"</table>";
+}
+
+/* Only residential is genuinely a merchant-build (sell) product in Bahrain.
+   Hotels/offices/retail/industrial are income assets — capitalising a hotel's
+   room revenue into a per-m² "sale price" produces nonsense, so the matrix
+   evaluates every use on its natural strategy. */
+const SELL_USES = new Set(["residential"]);
+const HURDLE = { sell: 0.18, hold: 0.015 };
+
+function districtOutcome(a, u, i, forceSell){
+  const sell = (forceSell === undefined) ? SELL_USES.has(u.id) : forceSell;
+  const saleYield = 0.058;
+  const ii = Object.assign({}, i, {
+    land:a.land, far:a.far, rent:a.rent[u.id],
+    sale: Math.round(a.rent[u.id]*12/saleYield/10)*10,
+    build: farBuild(u, a.far), eff:u.def.eff/100, opex:u.def.opex/100,
+    occ:u.def.occ/100, cap:u.def.cap/100, strategy: sell ? "sell" : "hold"
+  });
+  const m = computeModel(ii);
+  const v = sell ? m.devMarginSell : m.yoc - ii.cap;
+  const hurdle = sell ? HURDLE.sell : HURDLE.hold;
+  return { v, sell, hurdle, ratio: v / hurdle };
+}
+
+function drawRank(i, u){
+  const sell=i.strategy==="sell";
+  const rows=AREAS.map(a=>({a, v:districtOutcome(a,u,i,sell).v})).sort((x,y)=>y.v-x.v);
+  const vmax=Math.max(...rows.map(r=>r.v),.001), vmin=Math.min(...rows.map(r=>r.v),0), span=vmax-vmin;
+  const zero=span>0?(-vmin/span)*100:0;
+  $("rankTitle").textContent=`Where ${u.label.toLowerCase()} pencils best`;
+  $("rankSub").textContent=`All 31 districts at calibrated defaults, ranked by ${sell?"sell-out margin":"yield-on-cost spread"}. Your programme size, financing and timeline held constant.`;
+  $("rank").innerHTML=rows.map((r,ri)=>{
+    const w=(Math.abs(r.v)/span)*100, left=r.v>=0?zero:zero-w;
+    return `<div class="rank ${r.a.id===state.areaId?"cur":""}" style="--d:${ri*22}ms"><div class="n">${r.a.name}</div>
+      <div class="tk"><div class="z" style="left:${zero}%"></div><div class="b" style="left:${left}%;width:${Math.max(.6,w)}%;background:var(${u.css})"></div></div>
+      <div class="v">${(r.v*100).toFixed(1)}%</div></div>`;
+  }).join("");
+}
+
+/* ================= MATRIX ================= */
+/* Diverging scale centred on 1.0 = "exactly clears its own hurdle".
+   Two hues + neutral midpoint (dataviz rule); never colour alone — the
+   number is always printed and the title carries the underlying metric. */
+function matrixColor(r){
+  if (r <  0)   return "color-mix(in srgb, var(--bad) 52%, var(--panel))";
+  if (r <  0.5) return "color-mix(in srgb, var(--bad) 26%, var(--panel))";
+  if (r <  1)   return "color-mix(in srgb, var(--warn) 26%, var(--panel))";
+  if (r <  1.6) return "color-mix(in srgb, var(--good) 30%, var(--panel))";
+  return              "color-mix(in srgb, var(--good) 58%, var(--panel))";
+}
+function renderMatrix(){
+  const i = readInputs();
+  $("matrixSub").textContent = "multiple of each use's own hurdle · 1.0 = exactly clears";
+  let h = `<tr><th class="rowh">District</th>${USES.map(u=>`<th>${u.label}<br><span style="font-weight:600;text-transform:none;letter-spacing:0;opacity:.75">${SELL_USES.has(u.id)?"sell":"hold"}</span></th>`).join("")}</tr>`;
+  AREAS.forEach((a, ri) => {
+    const isA = a.id === state.areaId;
+    h += `<tr><th class="rowh" style="${isA?'color:var(--primary);font-weight:750':''}">${a.name}</th>`;
+    USES.forEach((u, ci) => {
+      const o = districtOutcome(a, u, i);
+      const cur = isA && u.id === state.useId;
+      const metric = o.sell ? `${(o.v*100).toFixed(1)}% margin on cost`
+                            : `${(o.v*10000).toFixed(0)} bps spread over exit yield`;
+      const shown = Math.max(-9.9, Math.min(9.9, o.ratio)).toFixed(1);
+      h += `<td><div class="cell${cur?" cur":""}" role="button" tabindex="0" data-a="${a.id}" data-u="${u.id}"
+        title="${a.name} · ${u.label} (${o.sell?"build & sell":"build & hold"}): ${metric} — ${o.ratio.toFixed(2)}× hurdle"
+        style="background:${matrixColor(o.ratio)};--d:${(ri+ci*3)*11}ms">${shown}</div></td>`;
+    });
+    h += "</tr>";
+  });
+  $("matrix").innerHTML = h;
+  const labels = [["fails","<0"],["well under","0–0.5"],["below bar","0.5–1"],["clears","1–1.6"],["clears well","1.6+"]];
+  $("mkey").innerHTML = `<span>Multiple of hurdle — 18% margin to sell, 150 bps spread to hold:</span>` +
+    labels.map(([l,rng],n)=>{
+      const mid = [-1, 0.25, 0.75, 1.3, 2][n];
+      return `<span class="sw"><i style="background:${matrixColor(mid)};border:1px solid var(--line)"></i>${l} <span style="opacity:.7">${rng}</span></span>`;
+    }).join("");
+  $("matrix").querySelectorAll(".cell").forEach(c => {
+    const go = () => {
+      state.areaId = c.dataset.a; state.useId = c.dataset.u;
+      $("ctxUse").value = state.useId; state.stratTouched = false;
+      applyDefaults(); $("ctxStrat").value = SELL_USES.has(state.useId) ? "sell" : "hold";
+      syncArea(); renderMatrix();
+    };
+    c.addEventListener("click", go);
+    c.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+}
+
+/* ================= CASES ================= */
+const CASES = [
+ { name:"Bahrain Financial Harbour", meta:"Manama CBD · twin office towers · launched 2003, delivered 2007–09",
+   before:"Ex-ante: Manama employment score near the national maximum, but office supply pressure was climbing fast — BFH itself, plus the World Trade Center and a wave of B-grade stock, all landing together into a market where banks were consolidating.",
+   model:"Marginal / Do not develop", modelNote:"office score dragged down by supply pressure; break-even occupancy fragile",
+   actual:"Years of double-digit vacancy", actualNote:"office rents fell for a decade after 2008; towers took years to fill",
+   agree:"yes", agreeText:"✓ Model agrees — supply pressure was knowable before the crash." },
+ { name:"City Centre Bahrain", meta:"Seef · super-regional mall + hotels · opened 2008",
+   before:"Ex-ante: national-scale catchment (the whole island within 25 minutes plus Saudi weekend traffic), high income reach, and — critically — no true super-regional competitor at that scale.",
+   model:"Develop", modelNote:"retail catchment + first-mover scale; supply pressure still moderate at commitment (2005)",
+   actual:"Dominant asset", actualNote:"consistently among the Gulf's highest-footfall malls; anchored Seef's retail primacy",
+   agree:"yes", agreeText:"✓ Model agrees — catchment × absence of competition is the strongest signal it has." },
+ { name:"Juffair tower wave", meta:"Juffair · furnished-apartment towers · two waves, ~2005–2010 and ~2014–2019",
+   before:"Ex-ante for wave one: US Navy demand anchor, freehold access, thin existing stock — strong. Ex-ante for wave two: the same pitch deck, but supply pressure had roughly doubled.",
+   model:"Develop (2005) → Do not develop (2016)", modelNote:"identical district, opposite verdicts five years apart",
+   actual:"Wave one paid; wave two bled", actualNote:"Juffair rents fell roughly a quarter from 2016 to 2020 as deliveries outran demand",
+   agree:"yes", agreeText:"✓ Model agrees — and shows why timing is an input, not a footnote." },
+ { name:"Reef Island", meta:"Manama corniche · luxury reclaimed island · launched 2005",
+   before:"Ex-ante: highest income score on the board, but a shallow luxury buyer pool, premium pricing above proven comps, and heavy leverage into a single-phase delivery.",
+   model:"Marginal", modelNote:"income high but catchment thin; break-even fragile under debt",
+   actual:"Stalled", actualNote:"financing dispute froze the project after 2008; completed slowly, absorption took years",
+   agree:"yes", agreeText:"✓ Model agrees — 'rich buyers exist' is not the same as 'enough rich buyers exist.'" },
+ { name:"Amwaj Islands", meta:"Muharraq coast · reclaimed freehold islands · launched 2002–03",
+   before:"Ex-ante: the model sees near-zero catchment, weak access, no amenity — every driver except visitor pull says no. What it cannot see: the 2003 freehold law creating an entirely new buyer class overnight.",
+   model:"Do not develop", modelNote:"scores existing demand; cannot price a regulatory regime change",
+   actual:"Succeeded", actualNote:"absorbed thousands of units; became the template for expat freehold in Bahrain",
+   agree:"part", agreeText:"✗ Model wrong — its structural blind spot: projects that create their own demand." },
+ { name:"Marassi Al Bahrain", meta:"Diyar Al Muharraq · beachfront residential + mall · 2015–2023",
+   before:"Ex-ante: Diyar's catchment score was low, but Muharraq governorate was measurably under-retailed, the beachfront was genuinely scarce, and the master developer controlled phasing (no competing supply inside the district).",
+   model:"Marginal → Develop", modelNote:"passes once 'supply pressure' is read at governorate scale rather than district scale",
+   actual:"Strong", actualNote:"units sold through; Marassi Galleria opened 2023 as Muharraq's first major mall",
+   agree:"part", agreeText:"◐ Split — right answer only if you define the catchment correctly. Geography is a modeling choice." },
+];
+
+function renderCases(){
+  const ic = { yes: ICON.dev, part: ICON.marg };
+  $("cases").innerHTML = CASES.map(c => `
+    <div class="panel case rv">
+      <div class="pbody">
+        <h3 class="disp">${c.name}</h3>
+        <div class="meta">${c.meta}</div>
+        <p>${c.before}</p>
+        <div class="vs">
+          <div class="vb"><div class="k">Model, ex-ante</div><div class="v">${c.model}</div><p>${c.modelNote}</p></div>
+          <div class="vb"><div class="k">Actual outcome</div><div class="v">${c.actual}</div><p>${c.actualNote}</p></div>
+        </div>
+      </div>
+      <div class="verdict ${c.agree}">${ic[c.agree]}<span>${c.agreeText.replace(/^[✓✗◐]\s*/,"")}</span></div>
+    </div>`).join("");
+}
+
+function renderWeights(){
+  const keys=["catch","inc","acc","amen","emp","vis","invsupply","cheap","invinc"];
+  const kl={catch:"Catchment",inc:"Income",acc:"Access",amen:"Amenity",emp:"Employment",vis:"Visitor",invsupply:"Low supply",cheap:"Cheap land",invinc:"Low-cost fit"};
+  let h="<tr><th>Use</th>"+keys.map(k=>`<th>${kl[k]}</th>`).join("")+"</tr>";
+  USES.forEach(u=>{
+    h+=`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(${u.css});margin-right:7px"></span>${u.label}</td>`;
+    keys.forEach(k=>h+=`<td>${u.w[k]?Math.round(u.w[k]*100)+"%":"·"}</td>`);
+    h+="</tr>";
+  });
+  $("weights").innerHTML=h;
+}
+
+
+/* ---- magnetic CTA (clamped so it never leaves its hit box) ---- */
+function magnetise(el){
+  let raf;
+  el.addEventListener("mousemove", e => {
+    if (!MO.on) return;
+    const b = el.getBoundingClientRect();
+    const dx = (e.clientX - (b.left + b.width/2)) * 0.28;
+    const dy = (e.clientY - (b.top + b.height/2)) * 0.34;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => el.style.transform = `translate(${dx}px, ${dy}px)`);
+  });
+  el.addEventListener("mouseleave", () => {
+    el.style.transition = "transform 520ms cubic-bezier(.34,1.56,.64,1)";
+    el.style.transform = "";
+    setTimeout(() => el.style.transition = "", 540);
+  });
+}
+
+/* ---- click ripple ---- */
+function rippler(el){
+  el.addEventListener("click", e => {
+    if (!MO.on) return;
+    const b = el.getBoundingClientRect(), d = Math.max(b.width, b.height) * 2.2;
+    const r = document.createElement("span");
+    r.className = "rip";
+    r.style.cssText = `left:${e.clientX-b.left}px;top:${e.clientY-b.top}px;width:${d}px;height:${d}px`;
+    el.appendChild(r); setTimeout(() => r.remove(), 640);
+  });
+}
+
+/* ---- cursor spotlight on KPI cards (delegated, rAF-throttled) ---- */
+function spotlight(){
+  let raf, last;
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest?.(".kpi");
+    if (!card) return;
+    last = [card, e.clientX, e.clientY];
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const [c, x, y] = last, b = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (x - b.left) + "px");
+      c.style.setProperty("--my", (y - b.top) + "px");
+    });
+  }, {passive:true});
+}
+
+/* ---- scroll progress ---- */
+function progressBar(){
+  const bar = $("progress");
+  let raf;
+  const upd = () => {
+    raf = null;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`;
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, {passive:true});
+  upd();
+}
+
+/* ================= WIRING ================= */
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  $("themeLbl").textContent = t === "dark" ? "Light mode" : "Dark mode";
+  renderMap();
+}
+function init(){
+  document.querySelectorAll(".navlist button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".navlist button").forEach(x =>
+        x.hasAttribute("aria-current") && x !== b ? x.removeAttribute("aria-current") : 0);
+      b.setAttribute("aria-current","page");
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === b.dataset.view));
+      const view = $(b.dataset.view);
+      const h1 = view.querySelector(".vhead h1"); if (h1) { delete h1.dataset.split; h1.innerHTML = h1.getAttribute("aria-label") || h1.textContent; splitHeadline(h1); }
+      if (b.dataset.view === "v-compare") renderMatrix();
+      window.scrollTo({top:0, behavior:"smooth"});
+      view.querySelectorAll(".rv").forEach(el => el.classList.remove("in"));
+      revealAll();
+    });
+  });
+
+  $("ctxArea").innerHTML = AREAS.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+  $("ctxUse").innerHTML  = USES.map(u => `<option value="${u.id}">${u.label}</option>`).join("");
+  $("ctxArea").addEventListener("change", e => { state.areaId = e.target.value; syncArea(); });
+  $("ctxUse").addEventListener("change", e => { state.useId = e.target.value; state.stratTouched = false; applyDefaults(); runModel(); renderExplore(); });
+  $("ctxStrat").addEventListener("change", () => { state.stratTouched = true; runModel(); });
+  $("lensSel").addEventListener("change", e => {
+    state.lens = e.target.value;
+    $("legend").classList.toggle("on", !!state.lens);
+    renderMap();
+  });
+  document.querySelectorAll(".inputs input").forEach(el => el.addEventListener("input", runModel));
+  $("goModel").addEventListener("click", () => document.querySelector('[data-view="v-model"]').click());
+  $("themeBtn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme")
+      || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    setTheme(cur === "dark" ? "light" : "dark");
+  });
+  $("themeLbl").textContent = matchMedia("(prefers-color-scheme: light)").matches ? "Dark mode" : "Light mode";
+
+  MO.set(MO.on);
+  $("motionBtn").addEventListener("click", () => MO.set(!MO.on));
+  document.querySelectorAll(".vhead h1").forEach(splitHeadline);
+  magnetise($("goModel")); rippler($("goModel"));
+  document.querySelectorAll(".navlist button, .themebtn").forEach(rippler);
+  spotlight(); progressBar();
+
+  renderMap(); renderExplore(); renderCases(); renderWeights();
+  applyDefaults(); runModel(); revealAll();
+}
+
+/* subtle scroll reveal — Motion 3/10 */
+let io;
+function revealAll(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".rv").forEach(el => el.classList.add("in")); return;
+  }
+  if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  const pend = [...document.querySelectorAll(".view.on .rv:not(.in)")];
+  MO.stagger(pend, 70);
+  pend.forEach(el => io.observe(el));
+}
+init();
+</script>

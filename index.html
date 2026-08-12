@@ -375,7 +375,12 @@ table.w td:first-child, table.w th:first-child { text-align:left; }
   .rail .spacer { display:none; }
   .navlist { flex-direction:row; gap:2px; }
   .navlist button { min-height:44px; padding:0 11px; white-space:nowrap; }
-  .themebtn { margin:0; width:auto; padding:0 11px; }
+  /* the toggle wrapper is a block in the sidebar layout; make it a row here so
+     the buttons sit inline and scroll with the rail instead of overflowing it */
+  .rail > div:last-child { display:flex; gap:var(--s2x); align-items:center; flex:none; }
+  .themebtn { margin:0; width:auto; padding:0 11px; white-space:nowrap; flex:none; }
+  .rail { scrollbar-width:none; }
+  .rail::-webkit-scrollbar { display:none; }
   .view { padding:var(--s4x) var(--s3x); }
   .ctxbar { padding:var(--s3x); }
   .bar { grid-template-columns:126px 1fr 30px; }

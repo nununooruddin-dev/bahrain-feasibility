@@ -29,7 +29,20 @@ there. The real project therefore lives at `~/bahrain-feasibility`, and
 while the server can actually read it. Editing through either path edits the same
 files.
 
-## Share it for feedback
+## Live site
+
+**<https://nununooruddin-dev.github.io/bahrain-feasibility/>**
+
+Public, HTTPS, no account needed — this is the link to send people.
+Hosted on GitHub Pages from `main`; every push redeploys in about 30 seconds.
+
+```bash
+# publish an update
+cd ~/bahrain-feasibility
+git add -A && git commit -m "what changed" && git push
+```
+
+## Also shareable
 
 The published artifact keeps a **stable URL**, so re-publishing after an edit
 updates the same link — anyone you have shared it with sees the new version
